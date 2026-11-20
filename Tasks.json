@@ -36,7 +36,7 @@
     "commands": [
       "git diff --check"
     ],
-    "status": "todo"
+    "status": "done"
   },
   {
     "id": "T-023",
