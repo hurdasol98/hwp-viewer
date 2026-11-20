@@ -696,9 +696,10 @@ cfb/cfb.js:
       // physical page parity only after all measured fragments are known.
       window.HWPViewer.DocumentModel = Object.freeze({
         bool(value) { return value === true || value === 1 || value === "1" || value === "true"; },
-        breaks(flags) {
+        /** @param {number} flags @param {boolean} [pageBreakBefore] */
+        breaks(flags, pageBreakBefore = false) {
           return { section: !!(flags & 1), columnDefinition: !!(flags & 2),
-            page: !!(flags & 4), column: !!(flags & 8) };
+            page: !!(flags & 4) || pageBreakBefore, column: !!(flags & 8) };
         },
         paper(raw) {
           return Object.freeze({ ...raw,
@@ -1930,7 +1931,7 @@ cfb/cfb.js:
 
         /* ---------- header.xml ---------- */
         function parseHeader(doc) {
-          var ctx = { fonts: {}, charPr: {}, paraPr: {}, borderFill: {}, usedFonts: {} };
+          var ctx = { fonts: {}, charPr: {}, paraPr: Object.create(null), borderFill: {}, usedFonts: {} };
 
           descByLn(doc, "fontface").forEach(function (ff) {
             var lang = attr(ff, "lang", "");
@@ -1975,7 +1976,11 @@ cfb/cfb.js:
           });
 
           descByLn(doc, "paraPr").forEach(function (pp) {
+            const id = attr(pp, "id", "");
+            if (!id) return;
+            const breakSetting = firstByLn(pp, "breakSetting");
             var o = {
+              pageBreakBefore: window.HWPViewer.DocumentModel.bool(breakSetting?.getAttribute("pageBreakBefore")),
               align: "justify",
               indent: 0,
               left: 0,
@@ -2019,7 +2024,7 @@ cfb/cfb.js:
                 if (v > 0) o.lineHeightPx = v * U2PX;
               }
             }
-            ctx.paraPr[attr(pp, "id", "")] = o;
+            ctx.paraPr[id] = o;
           });
 
           function border(el) {
@@ -2866,8 +2871,10 @@ cfb/cfb.js:
                   var segs = parseSegs(p),
                     hasY = segs.length > 0;
                   const model = window.HWPViewer.DocumentModel;
-                  const breaks = model.breaks((model.bool(attr(p, "pageBreak", "0")) ? 4 : 0) |
-                    (model.bool(attr(p, "columnBreak", "0")) ? 8 : 0));
+                  const paraPr = ctx.paraPr[attr(p, "paraPrIDRef", "")];
+                  const flags = (model.bool(attr(p, "pageBreak", "0")) ? 4 : 0) |
+                    (model.bool(attr(p, "columnBreak", "0")) ? 8 : 0);
+                  const breaks = model.breaks(flags, paraPr?.pageBreakBefore);
                   pager.beforeParagraph(breaks, hasY ? segs[0].y : null);
                   const startPage = pageDiv, startIndex = pageDiv.children.length;
                   if (segEligible(p, segs)) {
@@ -3164,6 +3171,7 @@ cfb/cfb.js:
               } else if (r.tag === T.PARA_SHAPE) {
                 var a1 = b.u32();
                 var ps = {
+                  pageBreakBefore: !!(a1 & (1 << 19)),
                   lineType: a1 & 3,
                   align: (a1 >>> 2) & 7,
                   headShape: (a1 >>> 23) & 3,
@@ -3217,7 +3225,8 @@ cfb/cfb.js:
                 info.numberings[numberingIndex] = { levels: levels, start: start || 1 };
               }
             } catch (e) {
-              /* 개별 레코드 오류 무시 */
+              // Preserve the source ID of each following paragraph shape.
+              if (r.tag === T.PARA_SHAPE) info.paraShapes.push(null);
             }
           });
           return info;
@@ -3271,7 +3280,9 @@ cfb/cfb.js:
               b.skip(8);
               para.shapeId = b.u16();
               b.u8(); // style ID
-              para.breaks = window.HWPViewer.DocumentModel.breaks(b.u8());
+              para.breaks = window.HWPViewer.DocumentModel.breaks(
+                b.u8(), ctx.info.paraShapes[para.shapeId]?.pageBreakBefore,
+              );
             } catch (e) {
               para.broken = true;
             }

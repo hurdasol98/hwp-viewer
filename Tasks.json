@@ -58,7 +58,7 @@
       "npm test",
       "npm run test:document"
     ],
-    "status": "todo"
+    "status": "done"
   },
   {
     "id": "T-024",
