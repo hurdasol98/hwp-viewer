@@ -64,6 +64,17 @@ createFitter(root)는 schedule / flush / cancel을 제공합니다.
 
 ## 테스트
 
+Node 22.13 이상에서 개발 도구를 설치한 뒤 아래 명령으로 검사할 수 있습니다. 빌드 결과는 `dist/`에 복사된 세 앱 파일입니다.
+
+    npm ci
+    npm run lint
+    npm run typecheck
+    npm test
+    npm run build
+    BROWSER_CHANNEL=chrome npm run test:document
+
+타입 검사는 HTML 안의 자체 모듈에 TypeScript의 자바스크립트 검사를 적용합니다. 폼 요소의 타입은 실제 HTML의 ID와 태그에서 읽습니다. 외부 파서 번들의 공개 이름은 개발용 선언에서 제공합니다. push와 pull request에서 같은 명령과 브라우저 회귀 검사가 실행됩니다.
+
 Node만으로 인라인 JavaScript 문법과 모듈 구성을 검사:
 
     node tests/viewer.cjs

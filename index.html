@@ -958,7 +958,7 @@ cfb/cfb.js:
             if (!node.nodeValue) continue;
             const match = node.nodeValue.match(/^ +/);
             if (!match) break;
-            prefixes.push({ node, length: match[0].length });
+            prefixes.push({ node: /** @type {Text} */ (node), length: match[0].length });
             if (match[0].length !== node.nodeValue.length) break;
           }
           // Collect before mutating so the walker never revisits inserted nodes.
@@ -994,11 +994,11 @@ cfb/cfb.js:
           });
           states.forEach(({card, tall}) => card.classList.toggle("hx-tall", tall));
         }
-        function paginate(root, contentHpx) {
+        function paginate(root) {
           if (root.querySelector(".hx-pagecard")) return;
           var secs = Array.prototype.slice.call(root.querySelectorAll(".hx-section"));
           if (!secs.length) secs = [root];
-          for (var si2 = 0; si2 < secs.length; si2++) paginateSection(secs[si2], contentHpx);
+          for (var si2 = 0; si2 < secs.length; si2++) paginateSection(secs[si2]);
         }
 
         function paginateSection(sec) {
@@ -1178,8 +1178,7 @@ cfb/cfb.js:
             });
             delete card.dataset.sourcePage;
           });
-          plans.forEach(function (plan) {
-            const {card, units} = plan;
+          const measuredPlans = plans.map(function ({card, units}) {
             const coordinates = units.map(function (unit) {
               const raw = unit.dataset.y0 ?? unit.dataset.fy0;
               return { top: Number(raw), end: Number(unit.dataset.sourceEnd),
@@ -1210,10 +1209,10 @@ cfb/cfb.js:
               const end = flowObjects(units[i]).length ? bottom : c.end * POINT_TO_PX;
               return end <= boundary + MEASUREMENT_TOLERANCE;
             });
-            Object.assign(plan, {coordinates, padding: {paddingTop: padding.paddingTop,
-              paddingLeft: padding.paddingLeft, paddingRight: padding.paddingRight}, heights, fits});
+            return {card, units, coordinates, padding: {paddingTop: padding.paddingTop,
+              paddingLeft: padding.paddingLeft, paddingRight: padding.paddingRight}, heights, fits};
           });
-          plans.forEach(function ({card, units, coordinates, padding, heights, fits}) {
+          measuredPlans.forEach(function ({card, units, coordinates, padding, heights, fits}) {
             const geometryKeys = ["position", "top", "left", "right", "marginTop", "marginBottom", "height"];
             if (!fits) {
               // Preserve source gaps when possible, while keeping overflowing objects
@@ -1557,7 +1556,7 @@ cfb/cfb.js:
             root.style.minHeight = pi.h * info.U2PX + "px";
             root.style.padding = padCss;
           }
-          paginate(root, (pi.h - pi.mt - pi.mb) * info.U2PX);
+          paginate(root);
           root.style.padding = "0";
           root.style.minHeight = "0";
           var cards2 = root.querySelectorAll(".hx-pagecard");
@@ -1664,8 +1663,8 @@ cfb/cfb.js:
               unit.style.left = insets.ml * info.U2PX + "px";
               unit.style.right = insets.mr * info.U2PX + "px";
             });
-            [[headerSources, "hx-runhead", pi.mt - (pi.headerHeight || 0)],
-             [footerSources, "hx-runfoot", pi.h - pi.mb]].forEach(function ([sources, name, top]) {
+            [{sources: headerSources, name: "hx-runhead", top: pi.mt - (pi.headerHeight || 0)},
+             {sources: footerSources, name: "hx-runfoot", top: pi.h - pi.mb}].forEach(function ({sources, name, top}) {
               if (!sources.length) return;
               card.querySelectorAll(":scope > ." + name).forEach(el => el.remove());
               const source = sources.filter(el => {
@@ -2807,6 +2806,7 @@ cfb/cfb.js:
           });
           if (!sections.length) throw new Error("본문(section*.xml) 없음");
 
+          /** @type {PageGeometry} */
           var pageInfo = null;
           const rendered = docRef.createDocumentFragment();
           try {
@@ -3009,9 +3009,8 @@ cfb/cfb.js:
           const out = [], view = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
           let off = 0;
           function damaged(reason) {
-            const error = new Error("HWP 레코드 손상: " + streamName + " @" + off + " — " + reason);
-            error.code = "HWP_RECORD_CORRUPT";
-            throw error;
+            throw Object.assign(new Error("HWP 레코드 손상: " + streamName + " @" + off + " — " + reason),
+              {code: "HWP_RECORD_CORRUPT"});
           }
           while (off < u8.byteLength) {
             if (u8.byteLength - off < 4) damaged("잘린 레코드 헤더");
@@ -3831,7 +3830,7 @@ cfb/cfb.js:
             applyChar(markerSpan, ctx.info.charShapes[runs[0][1]], ctx);
             markerSpan.className = "hx-marker";
             markerSpan.textContent = marker;
-            sink.appendChild(markerSpan);
+            /** @type {HTMLElement} */ (sink).appendChild(markerSpan);
           }
           for (var i = 0; i < para.chars.length; i++) {
             while (segIdx + 1 < para.segs.length && i >= para.segs[segIdx + 1].pos) {
@@ -4457,9 +4456,7 @@ cfb/cfb.js:
     </script>
     <script id="viewer-controller">
       (function () {
-        var $ = function (id) {
-          return document.getElementById(id);
-        };
+        const $ = /** @type {ViewerLookup} */ (id => document.getElementById(id));
         var drop = $("drop"),
           errbox = $("errbox"),
           errmsg = $("errmsg"),
@@ -4535,7 +4532,7 @@ cfb/cfb.js:
             )
               sel.value = v;
             else {
-              var co = sel.querySelector("option[value=custom]");
+              var co = /** @type {HTMLOptionElement} */ (sel.querySelector("option[value=custom]"));
               co.textContent = Math.round(zoom * 100) + "%";
               co.hidden = false;
               sel.value = "custom";
@@ -4543,7 +4540,7 @@ cfb/cfb.js:
           }
         }
         function fitPage() {
-          var card = hxPage.querySelector(".hx-pagecard") || hxPage;
+          var card = /** @type {HTMLDivElement} */ (hxPage.querySelector(".hx-pagecard")) || hxPage;
           var ph = parseFloat(card.style.minHeight) || card.offsetHeight || 1;
           var avail = hxScroll.clientHeight - 48;
           setZoom(Math.min(avail / ph, (hxScroll.clientWidth - 32) / pagePxWidth));
@@ -4759,7 +4756,7 @@ cfb/cfb.js:
 
         function setZoom(z) {
           zoom = Math.min(3, Math.max(0.1, z));
-          hxZoom.style.zoom = zoom;
+          hxZoom.style.zoom = String(zoom);
           scheduleFit();
           try {
             syncZoomSel();
@@ -4807,7 +4804,7 @@ cfb/cfb.js:
           try {
             document.title = BASE_TITLE;
           } catch (eT2) {}
-          hxZoom.style.zoom = 1;
+          hxZoom.style.zoom = "1";
         }
 
         function fail(msg, guide) {
@@ -4833,11 +4830,11 @@ cfb/cfb.js:
           drop.style.display = "none";
           hxScroll.style.display = "block";
           blobUrls = info.urls || [];
-          var sections = Array.from(hxPage.querySelectorAll(".hx-section"));
+          var sections = Array.from(/** @type {NodeListOf<HTMLDivElement>} */ (hxPage.querySelectorAll(".hx-section")));
           if (!sections.length) sections = [hxPage];
           var printRules = [],
             maxWidth = 0, physicalPageOffset = 0;
-          hxZoom.style.zoom = 1;
+          hxZoom.style.zoom = "1";
           sections.forEach(function (section, index) {
             var pi = section._pageInfo || info.pageInfo;
             if (
@@ -4865,7 +4862,8 @@ cfb/cfb.js:
                 return (n * info.U2MM).toFixed(3) + "mm";
               })
               .join(" ");
-            section.querySelectorAll(".hx-pagecard").forEach(function (card) {
+            const cards = /** @type {NodeListOf<HTMLDivElement>} */ (section.querySelectorAll(".hx-pagecard"));
+            cards.forEach(function (card) {
               card.style.page = name;
               card.dataset.sheet = name;
             });
@@ -4889,7 +4887,7 @@ cfb/cfb.js:
           });
           pagePxWidth = maxWidth;
           hxPage.style.width = maxWidth + "px";
-          var all = Array.from(hxPage.querySelectorAll(".hx-pagecard"));
+          var all = Array.from(/** @type {NodeListOf<HTMLDivElement>} */ (hxPage.querySelectorAll(".hx-pagecard")));
           all.forEach(function (card, i) {
             card.dataset.pg = i + 1 + " / " + all.length;
           });
@@ -4903,7 +4901,7 @@ cfb/cfb.js:
           var missing = [];
           try {
             if (document.fonts && document.fonts.check) {
-              const renderedFonts = Array.from(hxPage.querySelectorAll("[data-hx-font]"), el => el.dataset.hxFont);
+              const renderedFonts = Array.from(hxPage.querySelectorAll("[data-hx-font]"), el => el.getAttribute("data-hx-font"));
               Array.from(new Set(renderedFonts.length ? renderedFonts : info.fonts || [])).forEach(function (f) {
                 if (!window.HWPViewer.Typography.faceInstalled(f)) missing.push(f);
               });
@@ -5265,7 +5263,7 @@ cfb/cfb.js:
           var r = new FileReader();
           r.onload = function (ev) {
             if (token !== loadGeneration) return;
-            var u8 = new Uint8Array(ev.target.result);
+            var u8 = new Uint8Array(/** @type {ArrayBuffer} */ (ev.target.result));
             if (u8.length < 8) return fail("파일이 비어있거나 너무 작음", "");
             // 매직바이트 판별
             if (isFontFile(file.name, u8)) {
@@ -5400,7 +5398,7 @@ cfb/cfb.js:
     <script id="reader-tools">
       (function () {
         "use strict";
-        const $ = (id) => document.getElementById(id),
+        const $ = /** @type {ViewerLookup} */ (id => document.getElementById(id)),
           root = $("hxPage"),
           pane = $("hxScroll");
         let cards = [],
@@ -5457,7 +5455,7 @@ cfb/cfb.js:
             else hi = mid - 1;
           }
           current = lo;
-          if (document.activeElement !== $("pageNumber")) $("pageNumber").value = current + 1;
+          if (document.activeElement !== $("pageNumber")) $("pageNumber").value = String(current + 1);
           $("pagePrev").disabled = current === 0;
           $("pageNext").disabled = current === cards.length - 1;
         }
@@ -5466,7 +5464,7 @@ cfb/cfb.js:
           n = Number(n);
           n = Number.isFinite(n) ? Math.trunc(n) : current + 1;
           n = Math.max(1, Math.min(cards.length, n));
-          $("pageNumber").value = n;
+          $("pageNumber").value = String(n);
           pane.scrollTop +=
             cards[n - 1].getBoundingClientRect().top - pane.getBoundingClientRect().top - 28;
           updatePage();
@@ -5521,7 +5519,7 @@ cfb/cfb.js:
           index = null;
           cards = Array.from(root.querySelectorAll(".hx-pagecard"));
           $("docTools").hidden = !cards.length;
-          $("pageNumber").max = cards.length;
+          $("pageNumber").max = String(cards.length);
           $("pageTotal").textContent = "/ " + cards.length + "쪽";
           $("appStatus").textContent =
             cards.length + "쪽 · 문서 자동 저장 없음 · 위의 검색창과 버튼을 사용하세요";
@@ -5624,16 +5622,16 @@ cfb/cfb.js:
             search();
           }, 180);
         }
-        $("searchText").oncompositionstart = () => {
+        $("searchText").addEventListener("compositionstart", () => {
           composing = true;
           generation++;
           clearTimeout(timer);
           timer = null;
-        };
-        $("searchText").oncompositionend = () => {
+        });
+        $("searchText").addEventListener("compositionend", () => {
           composing = false;
           schedule();
-        };
+        });
         $("searchText").oninput = () => {
           if (!composing) schedule();
         };
