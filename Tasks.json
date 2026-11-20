@@ -1,0 +1,148 @@
+[
+  {
+    "id": "T-021",
+    "title": "개선 범위 확정",
+    "owner": "Plan",
+    "priority": "P0",
+    "depends_on": [],
+    "description": "본문 문단 서식으로 지정한 쪽 나눔을 복원한다.",
+    "acceptance": [
+      "두 파일 형식과 검증 기준을 명시한다."
+    ],
+    "files": [
+      "Tasks.json"
+    ],
+    "commands": [
+      "python3 -m json.tool Tasks.json"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "T-022",
+    "title": "페이지 경계 명세",
+    "owner": "Design",
+    "priority": "P0",
+    "depends_on": [
+      "T-021"
+    ],
+    "description": "내용 배치와 첫 문단 예외를 정의한다.",
+    "acceptance": [
+      "첫 문단, 중복 나눔 신호, 일반 문단 및 오류 상태를 명시한다."
+    ],
+    "files": [
+      "design/specification.md",
+      "design/wireframes/paragraph-break.md"
+    ],
+    "commands": [
+      "git diff --check"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "T-023",
+    "title": "문단 모양에서 쪽 나눔 읽기",
+    "owner": "Dev",
+    "priority": "P0",
+    "depends_on": [
+      "T-022"
+    ],
+    "description": "HWP 문단 모양과 HWPX 문단 속성을 기존 분할기에 전달한다.",
+    "acceptance": [
+      "두 형식에서 표지와 설정한 제목이 별도 페이지에 배치된다."
+    ],
+    "files": [
+      "index.html",
+      "IMPLEMENTATION_NOTES.md"
+    ],
+    "commands": [
+      "npm test",
+      "npm run test:document"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "T-024",
+    "title": "변경된 파서 경계 검토",
+    "owner": "Security",
+    "priority": "P0",
+    "depends_on": [
+      "T-023"
+    ],
+    "description": "입력 누락과 변경된 데이터 흐름을 점검한다.",
+    "acceptance": [
+      "없는 ID와 비활성 속성이 무시되고 미해결 Critical/High가 없다."
+    ],
+    "files": [
+      "security_report/paragraph-break.md"
+    ],
+    "commands": [
+      "npm run test:document"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "T-025",
+    "title": "화면과 인쇄 검증",
+    "owner": "Test",
+    "priority": "P0",
+    "depends_on": [
+      "T-023"
+    ],
+    "description": "재현 문서와 공개 예제로 회귀를 검사한다.",
+    "acceptance": [
+      "쪽별 문구와 PDF 쪽 수가 일치하고 기존 기능 검사가 통과한다."
+    ],
+    "files": [
+      "tests/document-model.cjs",
+      "test_results/paragraph-break.md"
+    ],
+    "commands": [
+      "npm test",
+      "npm run test:document"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "T-026",
+    "title": "Pages 배포 및 복구 검증",
+    "owner": "Deploy",
+    "priority": "P0",
+    "depends_on": [
+      "T-024",
+      "T-025"
+    ],
+    "description": "기존 Pages에서 배포 파일과 문서 열기를 확인한다.",
+    "acceptance": [
+      "배포된 HTML이 검증본과 일치하고 두 형식의 스모크 검사가 통과한다."
+    ],
+    "files": [
+      "reports/deploy_checklist.md",
+      "reports/deploy_result.md"
+    ],
+    "commands": [
+      "gh api repos/hurdasol98/hwp-veiwer/pages/builds/latest"
+    ],
+    "status": "todo"
+  },
+  {
+    "id": "T-027",
+    "title": "결과와 후속 범위 기록",
+    "owner": "Report",
+    "priority": "P1",
+    "depends_on": [
+      "T-026"
+    ],
+    "description": "검증 결과와 지원 범위를 남긴다.",
+    "acceptance": [
+      "배포 근거, 검증 한계와 주요 결정을 기록한다."
+    ],
+    "files": [
+      "reports/summary.md",
+      "reports/ci_notes.md"
+    ],
+    "commands": [
+      "git diff --check"
+    ],
+    "status": "todo"
+  }
+]
