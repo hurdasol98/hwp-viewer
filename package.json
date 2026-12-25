@@ -10,7 +10,8 @@
     "test:font-reflow": "node tests/font-reflow.cjs",
     "test:fields": "node tests/hwpx-fields.cjs",
     "test:document": "node tests/document-model.cjs",
-    "test:objects": "node tests/objects.cjs"
+    "test:objects": "node tests/objects.cjs",
+    "test:editor": "node tests/editor-features.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

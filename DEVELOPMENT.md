@@ -12,13 +12,16 @@ package.json과 tests/는 개발 검증에만 사용합니다.
 | script id | 책임 | 공개 인터페이스 |
 |---|---|---|
 | hxBundle | 외부 라이브러리 원본 번들 | HWPLIB; Worker에도 삽입 |
-| viewer-core | 공통 글꼴·글자 스타일 | HWPViewer.Typography |
+| viewer-core | 공통 글꼴·글자 스타일·문서 모델 | HWPViewer.Typography, HWPViewer.DocumentModel |
+| equation-renderer | HWP/LaTeX 수식 스크립트 해석·DOM 렌더 | HWPViewer.Equation |
 | font-storage | 등록 글꼴의 IndexedDB 저장 | HWPViewer.FontStore |
-| document-layout | 두 형식 공통 쪽 배치·선행 공백 보존 | HWPViewer.Layout |
+| document-layout | 두 형식 공통 쪽 배치·다단·선행 공백 보존 | HWPViewer.Layout |
 | hwpx-distribution | 배포용 HWPX 복호화·검사 | HWPViewer.Distribution |
 | hwpx-renderer | XML 문단·표 해석과 DOM 생성 | HWPViewer.Hwpx |
 | hwp-renderer | HWP 바이너리 해석과 DOM 생성 | HWPViewer.Hwp |
-| viewer-controller | 파일 읽기·상태·이벤트·인쇄 | HWPViewer.extractText |
+| hwpx-writer | HWPX ZIP/XML 직렬화 및 HTML 내보내기 | HWPViewer.HwpxWriter |
+| document-editor | 본문·표 편집, 서식 툴바, 실행 취소/다시 실행 | HWPViewer.Editor |
+| viewer-controller | 파일 읽기·상태·이벤트·인쇄·편집/저장 연결 | HWPViewer.extractText |
 | reader-tools | 검색·쪽 이동·텍스트 다운로드 | HWPViewer.Reader |
 
 일반 script를 사용하므로 file://에서도 실행됩니다. 모듈 의존 순서를 유지하세요.
@@ -240,3 +243,16 @@ HWP 레코드 헤더/확장 길이/본문 범위를 확인하고 모든 구역�
 공식 HWP 5.0 revision 1.3 표 69·70에 따라 여섯 text wrapping 값을 구분한다. 원본 바깥 여백을 사용하며, 글 앞·뒤 개체는 본문 높이에서 제외하고 분할 이후 기준 영역에 배치한다. 중첩 개체는 부모부터 계산한다. 표 분할에는 각 조각의 앞·뒤 공간을 포함한다.
 
 `npm run test:objects`가 배치 값, 원본 여백, signed 좌표, 중첩 개체와 표 조각 여백을 검사한다. 범위·실제 문서 쪽 수 변화·둘러싸기 한계는 [개체 배치 보고서](reports/object-wrapping.md)를 참고한다. 특히 표만 있는 문단 옆으로 다음 문단이 감싸는 배치와 윤곽 둘러싸기는 아직 지원하지 않는다.
+
+### 다단·수식 렌더링과 문서 편집기·HWPX 저장
+
+[edwardkim/rhwp](https://github.com/edwardkim/rhwp) (v0.9.3, `d29161a1`)의 구조를 참고해 기존 단일 HTML 파일(`index.html`) 구성을 유지하면서 다음 기능을 추가했다. Rust 코드는 복사하지 않았으며 새 런타임 외부 의존성도 없다.
+
+- **다단 레이아웃 (`colPr`/`cold`)**: `DocumentModel.columnDef`로 HWPX `<hp:colPr>`(`<hp:colLine>`, 비례 `<hp:colSz>`)와 HWP 5.0 `cold`(12바이트 레거시 1단 예외, 비례 폭·간격, 구분선)를 정규화한다. `Layout.createSourcePager`는 다단에서 명시적 `columnBreak`와 Y 되돌림을 다음 단으로 먼저 넘기고 마지막 단에서만 새 쪽을 연다. `MIRROR` 방향은 물리적 짝수 쪽에서 반전된다.
+- **수식 렌더링 (`equation-renderer`)**: `symbols.rs`와 `parser_fractions.rs`의 규칙을 참고해 그리스 문자 대소문자 규칙(`alpha`/`Alpha`/`SIGMA`), `CAP`/`CUP` 일반 연산자 구분, `inf`→`∞`, `U+E04D`→`|`, 직전/직후 요소만 취하는 `OVER`/`ATOP`/`CHOOSE` 우선순위, `SQRT`/`ROOT`, `SUB`/`SUP`, `SUM`/`PROD`/`INT`+`FROM`/`TO`, `LEFT`/`RIGHT`, `MATRIX`/`PMATRIX`/`BMATRIX`/`DMATRIX`/`CASES`/`PILE`, 장식/글꼴 스타일을 순수 DOM으로 렌더한다. 원본 스크립트는 `data-eq-script`에 보존한다.
+- **문서 편집기 (`document-editor`)**: `새 문서`, `편집`/`보기 모드` 전환, 본문·표 셀 직접 편집(`contenteditable`), 실행 취소/다시 실행(최대 50단계 스냅샷), 문단 스타일·글꼴·크기·굵게/기울임/밑줄/취소선·색상·정렬·목록, 표 삽입 및 행/열 추가·삭제·셀 배경·테두리 설정, 수식 실시간 미리보기 삽입 및 더블클릭 수정, 1/2/3단 전환을 제공한다. 편집 중 `refreshAfterFonts`가 수정 내용을 덮어쓰지 않도록 보호한다.
+- **HWPX·HTML 저장 (`hwpx-writer`)**: 외부 ZIP 라이브러리 없이 자체 CRC-32/STORE ZIP 작성기로 `mimetype`을 첫 항목·무압축으로 저장하며 `version.xml`, `META-INF/container.xml`, `META-INF/manifest.xml`, `Contents/content.hpf`, `Contents/header.xml`, `Contents/section0.xml`, `Preview/PrvText.txt`를 생성한다. 표(행/열 병합, 테두리, 배경), 수식(`hp:equation`), 다단(`hp:colPr`), 서식을 포함하며 동일 뷰어에서 다시 열 수 있다. HTML 저장은 스타일을 인라인으로 포함한 단일 `.html` 파일을 내려받는다.
+
+검사: `npm run test:editor` (`tests/editor-features.cjs`). 수식 파싱·우선순위, HWPX 다단/비례 폭/MIRROR/구분선, HWP `cold`/`eqed`, 새 문서·편집·Undo/Redo·표/수식/다단 도구, HWPX/HTML 다운로드 및 HWPX 재열기 왕복 검증을 수행한다.
+
+남은 한계: 편집 시 절대 좌표 원본 쪽은 일반 흐름으로 전환한다. HWPX 저장 시 원본 바이너리 이미지(`BinData`), 머리말/꼬리말/각주, 원본 `linesegarray`와 복합 병합 표의 세부 속성은 완전 보존 대상이 아니다. 한컴오피스 실파일에서의 재열기 호환성 검증은 별도로 필요하다.

@@ -366,19 +366,20 @@
         color: #edf2fa;
       }
       header.app {
-        padding: 14px 20px;
-        gap: 10px;
+        padding: 10px 14px;
+        gap: 7px;
         background: #101724;
       }
       header.app h1 {
-        font-size: 18px;
+        font-size: 16px;
         color: #c6ddff;
-        margin-right: 8px;
+        margin-right: 4px;
       }
       .btn {
-        min-height: 40px;
-        font-size: 14px;
-        border-radius: 8px;
+        min-height: 36px;
+        padding: 5px 10px;
+        font-size: 13px;
+        border-radius: 7px;
       }
       .btn:focus-visible,
       input:focus-visible,
@@ -503,20 +504,359 @@
           animation: none;
         }
       }
+      /* Multi-column layout */
+      .hx-cols {
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .hx-col {
+        min-width: 0;
+        flex: 1 1 0;
+        box-sizing: border-box;
+      }
+      .hx-col-sep {
+        flex: 0 0 auto;
+        align-self: stretch;
+        display: flex;
+        justify-content: center;
+      }
+      .hx-col-sep > span {
+        display: block;
+        height: 100%;
+      }
+      /* Rendered equations (inspired by rhwp equation model) */
+      .hx-eq {
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
+        font-family: "STIX Two Math", "Cambria Math", "Times New Roman", Times, serif;
+        font-size: 1em;
+        line-height: 1.15;
+        color: inherit;
+        background: transparent;
+        padding: 0 1px;
+        white-space: nowrap;
+        gap: 0.08em;
+      }
+      .hx-eq-fallback {
+        font-style: italic;
+        background: #f4f6fa;
+        padding: 0 3px;
+        border-radius: 2px;
+      }
+      .hx-eq-var { font-style: italic; }
+      .hx-eq-rm { font-style: normal; }
+      .hx-eq-bold { font-weight: bold; }
+      .hx-eq-bb { font-family: "Cambria Math", "STIX Two Math", serif; font-weight: bold; letter-spacing: -0.02em; }
+      .hx-eq-cal { font-family: "Brush Script MT", "Apple Chancery", "Times New Roman", cursive; font-style: italic; }
+      .hx-eq-op { font-style: normal; margin: 0 0.14em; }
+      .hx-eq-rel { font-style: normal; margin: 0 0.22em; }
+      .hx-eq-fn { font-style: normal; margin-right: 0.12em; }
+      .hx-eq-num { font-style: normal; }
+      .hx-eq-group { display: inline-flex; align-items: center; gap: 0.04em; }
+      .hx-eq-frac {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        vertical-align: middle;
+        margin: 0 0.12em;
+        line-height: 1.08;
+      }
+      .hx-eq-frac > .hx-eq-num-part {
+        padding: 0 0.18em 0.08em;
+        border-bottom: 0.07em solid currentColor;
+        font-size: 0.86em;
+        text-align: center;
+      }
+      .hx-eq-frac.hx-eq-atop > .hx-eq-num-part { border-bottom: none; }
+      .hx-eq-frac > .hx-eq-den-part {
+        padding: 0.08em 0.18em 0;
+        font-size: 0.86em;
+        text-align: center;
+      }
+      .hx-eq-script {
+        display: inline-flex;
+        align-items: stretch;
+        vertical-align: middle;
+      }
+      .hx-eq-script-base { display: inline-flex; align-items: center; }
+      .hx-eq-script-stack {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: space-between;
+        margin-left: 0.04em;
+        line-height: 0.9;
+      }
+      .hx-eq-sup { font-size: 0.68em; vertical-align: super; line-height: 0.95; }
+      .hx-eq-sub { font-size: 0.68em; vertical-align: sub; line-height: 0.95; }
+      .hx-eq-bigop {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        vertical-align: middle;
+        margin: 0 0.12em;
+        line-height: 1;
+      }
+      .hx-eq-bigop-sym { font-size: 1.45em; line-height: 1; font-style: normal; }
+      .hx-eq-bigop-lim { font-size: 0.65em; line-height: 1.05; }
+      .hx-eq-int {
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
+        margin: 0 0.08em;
+      }
+      .hx-eq-int-sym { font-size: 1.55em; line-height: 0.95; font-style: normal; }
+      .hx-eq-sqrt {
+        display: inline-flex;
+        align-items: stretch;
+        vertical-align: middle;
+        margin: 0 0.06em;
+      }
+      .hx-eq-root-idx {
+        font-size: 0.62em;
+        align-self: flex-start;
+        margin-right: -0.25em;
+        margin-top: -0.1em;
+        z-index: 1;
+      }
+      .hx-eq-radical-sign {
+        font-size: 1.25em;
+        line-height: 1;
+        margin-right: -0.04em;
+        display: inline-flex;
+        align-items: center;
+        font-style: normal;
+      }
+      .hx-eq-radicand {
+        border-top: 0.07em solid currentColor;
+        padding: 0.08em 0.15em 0;
+        display: inline-flex;
+        align-items: center;
+      }
+      .hx-eq-delim {
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
+      }
+      .hx-eq-delim-ch {
+        display: inline-flex;
+        align-items: center;
+        font-style: normal;
+        transform-origin: center;
+        margin: 0 0.04em;
+        font-size: 1.12em;
+        line-height: 1;
+      }
+      .hx-eq-mat {
+        display: inline-table;
+        border-collapse: collapse;
+        vertical-align: middle;
+        margin: 0 0.1em;
+      }
+      .hx-eq-mat > span { display: table-row; }
+      .hx-eq-mat > span > span {
+        display: table-cell;
+        padding: 0.08em 0.3em;
+        text-align: center;
+        vertical-align: middle;
+      }
+      .hx-eq-mat.hx-eq-left > span > span { text-align: left; }
+      .hx-eq-mat.hx-eq-right > span > span { text-align: right; }
+      .hx-eq-accent {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        vertical-align: middle;
+        line-height: 0.95;
+      }
+      .hx-eq-accent-mark { font-size: 0.72em; line-height: 0.7; font-style: normal; margin-bottom: -0.06em; }
+      .hx-eq-box { border: 0.07em solid currentColor; padding: 0.06em 0.2em; }
+      .hx-eq-overline { border-top: 0.07em solid currentColor; padding-top: 0.06em; }
+      .hx-eq-underline { border-bottom: 0.07em solid currentColor; padding-bottom: 0.06em; }
+      .hx-eq-strike { text-decoration: line-through; }
+      .hx-eq-stack {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        vertical-align: middle;
+        line-height: 0.98;
+      }
+      .hx-eq-stack-top { font-size: 0.65em; line-height: 1; }
+      .hx-eq-stack-bot { font-size: 0.65em; line-height: 1; }
+      /* Editor Toolbar & Active Editing */
+      #editorToolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        background: #141d2c;
+        border-bottom: 1px solid #30415c;
+        flex-shrink: 0;
+      }
+      #editorToolbar[hidden] { display: none; }
+      #editorToolbar .ed-group {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding-right: 8px;
+        margin-right: 2px;
+        border-right: 1px solid #2c3b52;
+      }
+      #editorToolbar .ed-group:last-child { border-right: none; padding-right: 0; }
+      #editorToolbar .ed-btn {
+        min-height: 32px;
+        min-width: 30px;
+        padding: 3px 8px;
+        font-size: 13px;
+        border-radius: 6px;
+        border: 1px solid #354762;
+        background: #1e2a3d;
+        color: #e6eef9;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #editorToolbar .ed-btn:hover:not(:disabled) { background: #293a54; }
+      #editorToolbar .ed-btn.active { background: #1a6fc4; border-color: #4a9eff; color: #fff; }
+      #editorToolbar .ed-btn:disabled { opacity: 0.38; cursor: default; }
+      #editorToolbar select.ed-sel {
+        min-height: 32px;
+        padding: 3px 6px;
+        font-size: 13px;
+        border-radius: 6px;
+        border: 1px solid #354762;
+        background: #101724;
+        color: #e6eef9;
+      }
+      #editorToolbar input[type="color"].ed-color {
+        width: 28px;
+        height: 28px;
+        padding: 1px;
+        border: 1px solid #354762;
+        border-radius: 5px;
+        background: #101724;
+        cursor: pointer;
+      }
+      #editorToolbar .ed-lbl { font-size: 11px; color: #9ab0ce; }
+      #editorToolbar .ed-tbl-tools[hidden] { display: none; }
+      body.hx-editing .hx-pagecard {
+        outline: 2px solid #2d7be0;
+        outline-offset: -2px;
+      }
+      body.hx-editing .hx-pagecard[contenteditable="true"] {
+        cursor: text;
+        user-select: text;
+      }
+      body.hx-editing .hx-eq {
+        cursor: pointer;
+        border-radius: 2px;
+        outline: 1px dashed rgba(45, 123, 224, 0.35);
+      }
+      body.hx-editing .hx-eq:hover {
+        background: rgba(45, 123, 224, 0.1);
+        outline-color: #2d7be0;
+      }
+      body.hx-editing .hx-pagecard:focus { outline: 2px solid #59a8ff; }
+      .hx-edit-badge {
+        background: #1e4b35;
+        color: #a6f0c6;
+      }
+      .hx-edit-badge.dirty {
+        background: #5c3d16;
+        color: #ffd58c;
+      }
+      /* Modals */
+      .hx-modal-bg {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: rgba(8, 12, 18, 0.72);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .hx-modal-bg.open { display: flex; }
+      .hx-modal {
+        background: #172030;
+        border: 1px solid #354762;
+        border-radius: 12px;
+        padding: 20px;
+        width: min(540px, 100%);
+        color: #edf2fa;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+      }
+      .hx-modal h2 { font-size: 16px; margin-bottom: 12px; color: #c6ddff; }
+      .hx-modal label { display: block; font-size: 13px; color: #a9b8cc; margin: 8px 0 4px; }
+      .hx-modal input[type="number"],
+      .hx-modal input[type="text"],
+      .hx-modal textarea,
+      .hx-modal select {
+        width: 100%;
+        background: #0f1622;
+        color: #fff;
+        border: 1px solid #3f5270;
+        border-radius: 7px;
+        padding: 8px 10px;
+        font-size: 14px;
+        font-family: inherit;
+      }
+      .hx-modal textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; min-height: 76px; }
+      .hx-modal-row { display: flex; gap: 10px; }
+      .hx-modal-row > div { flex: 1; }
+      .hx-modal-preview {
+        margin-top: 10px;
+        padding: 14px;
+        background: #fff;
+        color: #111;
+        border-radius: 8px;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow-x: auto;
+      }
+      .hx-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .hx-pagecard .hx-edit-pagebreak {
+        border: none;
+        border-top: 2px dashed #4a9eff;
+        margin: 10px 0;
+        break-before: page;
+        page-break-before: always;
+      }
       @media print {
         #docTools,
-        #appStatus {
+        #appStatus,
+        #editorToolbar,
+        .hx-modal-bg {
           display: none !important;
+        }
+        body.hx-editing .hx-pagecard {
+          outline: none !important;
+        }
+        .hx-pagecard .hx-edit-pagebreak {
+          border: none !important;
+          margin: 0 !important;
+          height: 0 !important;
         }
       }
     </style>
   </head>
   <body>
     <header class="app">
-      <h1>HWP 뷰어</h1>
+      <h1>HWP 뷰어·편집기</h1>
       <span class="badge" id="badge"></span>
       <span class="badge" id="fontBadge" style="background: #274233; color: #9fd8b0"></span>
+      <span class="badge hx-edit-badge" id="editBadge"></span>
       <button class="btn primary" id="btnOpen">파일 열기</button>
+      <button class="btn" id="btnNewDoc">새 문서</button>
       <span class="fname" id="fname"></span>
       <span class="spacer"></span>
       <span class="zoombox" id="zoombox">
@@ -533,6 +873,9 @@
         </select>
         <button class="btn" id="zIn" title="문서 확대" aria-label="문서 확대">＋</button>
       </span>
+      <button class="btn" id="btnEdit" style="display: none">편집</button>
+      <button class="btn" id="btnSaveHwpx" style="display: none">HWPX 저장</button>
+      <button class="btn" id="btnSaveHtml" style="display: none">HTML 저장</button>
       <button class="btn" id="btnCompat" style="display: none">호환 모드</button>
       <button class="btn primary" id="btnPdf" style="display: none">PDF 저장</button>
       <span class="hint" id="binHint" style="display: none">PDF: 뷰어 안 인쇄 아이콘 사용</span>
@@ -540,13 +883,111 @@
     </header>
 
     <div id="drop" role="button" tabindex="0" aria-label="HWP 또는 HWPX 파일 선택">
-      <div class="big">한글 문서, 바로 열어보세요</div>
+      <div class="big">한글 문서, 바로 열어보고 편집하세요</div>
       <div class="sub">
         HWP · HWPX 파일을 끌어놓거나 여기를 눌러 선택하세요.<br />문서는 이 기기에서 처리하며 외부로
-        전송하지 않습니다.<br /><br />문서 검색 · 쪽 이동 · 텍스트 저장 · PDF 인쇄<br />글꼴이
+        전송하지 않습니다.<br /><br />다단 · 수식 렌더링 · 본문/표 편집 · HWPX/HTML 저장 · PDF 인쇄<br />글꼴이
         다르면 TTF·OTF 파일을 함께 열어보세요.<br /><span style="color: #a9b8cc"
-          >복잡한 표·도형은 원본과 다르게 표시될 수 있습니다.</span
+          >복잡한 도형·차트는 원본과 다르게 표시될 수 있습니다.</span
         >
+      </div>
+    </div>
+
+    <div id="editorToolbar" role="toolbar" aria-label="문서 편집 도구" hidden>
+      <div class="ed-group">
+        <button class="ed-btn" id="edUndo" title="실행 취소 (Ctrl+Z)" aria-label="실행 취소" disabled>↶</button>
+        <button class="ed-btn" id="edRedo" title="다시 실행 (Ctrl+Y)" aria-label="다시 실행" disabled>↷</button>
+      </div>
+      <div class="ed-group">
+        <select class="ed-sel" id="edBlock" title="문단 스타일" aria-label="문단 스타일">
+          <option value="P">본문</option>
+          <option value="H1">제목 1</option>
+          <option value="H2">제목 2</option>
+          <option value="H3">제목 3</option>
+        </select>
+        <select class="ed-sel" id="edFont" title="글꼴" aria-label="글꼴">
+          <option value="">기본 글꼴</option>
+          <option value="함초롬바탕">함초롬바탕</option>
+          <option value="함초롬돋움">함초롬돋움</option>
+          <option value="Malgun Gothic">맑은 고딕</option>
+          <option value="Batang">바탕</option>
+          <option value="Dotum">돋움</option>
+          <option value="Gulim">굴림</option>
+          <option value="Gungsuh">궁서</option>
+          <option value="Times New Roman">Times New Roman</option>
+        </select>
+        <select class="ed-sel" id="edSize" title="글자 크기(pt)" aria-label="글자 크기">
+          <option value="">크기</option>
+          <option value="8">8pt</option>
+          <option value="9">9pt</option>
+          <option value="10">10pt</option>
+          <option value="11">11pt</option>
+          <option value="12">12pt</option>
+          <option value="14">14pt</option>
+          <option value="16">16pt</option>
+          <option value="18">18pt</option>
+          <option value="20">20pt</option>
+          <option value="24">24pt</option>
+          <option value="28">28pt</option>
+          <option value="36">36pt</option>
+          <option value="48">48pt</option>
+        </select>
+      </div>
+      <div class="ed-group">
+        <button class="ed-btn" id="edBold" title="굵게 (Ctrl+B)" aria-label="굵게"><b>B</b></button>
+        <button class="ed-btn" id="edItalic" title="기울임 (Ctrl+I)" aria-label="기울임"><i>I</i></button>
+        <button class="ed-btn" id="edUnderline" title="밑줄 (Ctrl+U)" aria-label="밑줄"><u>U</u></button>
+        <button class="ed-btn" id="edStrike" title="취소선" aria-label="취소선"><s>S</s></button>
+        <span class="ed-lbl">글자</span>
+        <input type="color" class="ed-color" id="edColor" value="#000000" title="글자 색" aria-label="글자 색" />
+        <span class="ed-lbl">형광</span>
+        <input type="color" class="ed-color" id="edBg" value="#ffff00" title="글자 배경색" aria-label="글자 배경색" />
+      </div>
+      <div class="ed-group">
+        <button class="ed-btn" id="edAlignL" title="왼쪽 정렬" aria-label="왼쪽 정렬">좌</button>
+        <button class="ed-btn" id="edAlignC" title="가운데 정렬" aria-label="가운데 정렬">중</button>
+        <button class="ed-btn" id="edAlignR" title="오른쪽 정렬" aria-label="오른쪽 정렬">우</button>
+        <button class="ed-btn" id="edAlignJ" title="양쪽 정렬" aria-label="양쪽 정렬">양</button>
+      </div>
+      <div class="ed-group">
+        <button class="ed-btn" id="edUL" title="글머리표 목록" aria-label="글머리표 목록">• 목록</button>
+        <button class="ed-btn" id="edOL" title="번호 목록" aria-label="번호 목록">1. 목록</button>
+      </div>
+      <div class="ed-group">
+        <button class="ed-btn" id="edInsTable" title="표 삽입">표 삽입</button>
+        <button class="ed-btn" id="edInsEq" title="수식 삽입">수식</button>
+        <button class="ed-btn" id="edInsBreak" title="쪽 나눔 삽입">쪽 나눔</button>
+        <select class="ed-sel" id="edCols" title="다단 설정" aria-label="다단 설정">
+          <option value="1">1단</option>
+          <option value="2">2단</option>
+          <option value="3">3단</option>
+        </select>
+      </div>
+      <div class="ed-group ed-tbl-tools" id="edTableTools" hidden>
+        <span class="ed-lbl">표:</span>
+        <button class="ed-btn" id="edRowAbove" title="위에 행 추가">행↑+</button>
+        <button class="ed-btn" id="edRowBelow" title="아래에 행 추가">행↓+</button>
+        <button class="ed-btn" id="edRowDel" title="행 삭제">행−</button>
+        <button class="ed-btn" id="edColLeft" title="왼쪽에 열 추가">열←+</button>
+        <button class="ed-btn" id="edColRight" title="오른쪽에 열 추가">열→+</button>
+        <button class="ed-btn" id="edColDel" title="열 삭제">열−</button>
+        <span class="ed-lbl">셀</span>
+        <input type="color" class="ed-color" id="edCellBg" value="#eef4fc" title="셀 배경색" aria-label="셀 배경색" />
+        <button class="ed-btn" id="edCellBgClear" title="셀 배경 지우기">배경없음</button>
+        <select class="ed-sel" id="edBorderPreset" title="테두리 설정" aria-label="테두리 설정">
+          <option value="">테두리</option>
+          <option value="all">전체 선</option>
+          <option value="outer">외곽선</option>
+          <option value="none">선 없음</option>
+        </select>
+        <input type="color" class="ed-color" id="edBorderColor" value="#000000" title="테두리 색" aria-label="테두리 색" />
+        <select class="ed-sel" id="edBorderWidth" title="테두리 두께" aria-label="테두리 두께">
+          <option value="0.5px">0.12mm</option>
+          <option value="1px" selected>0.25mm</option>
+          <option value="1.5px">0.4mm</option>
+          <option value="2px">0.7mm</option>
+          <option value="3px">1mm</option>
+        </select>
       </div>
     </div>
 
@@ -579,6 +1020,40 @@
     </div>
     <div id="binWrap"><div id="binViewer"></div></div>
 
+    <div id="eqModal" class="hx-modal-bg" role="dialog" aria-modal="true" aria-labelledby="eqModalTitle">
+      <div class="hx-modal">
+        <h2 id="eqModalTitle">수식 입력 / 편집</h2>
+        <label for="eqInput">HWP 수식 스크립트 (예: x = {-b +- sqrt{b^2 - 4ac}} OVER {2a}, SUM FROM i=1 TO n x_i)</label>
+        <textarea id="eqInput" spellcheck="false" placeholder="예: {a + b} OVER c"></textarea>
+        <div class="hx-modal-preview" id="eqPreview"></div>
+        <div class="hx-modal-actions">
+          <button class="btn" id="eqCancel">취소</button>
+          <button class="btn primary" id="eqApply">적용</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tblModal" class="hx-modal-bg" role="dialog" aria-modal="true" aria-labelledby="tblModalTitle">
+      <div class="hx-modal" style="width:min(360px,100%)">
+        <h2 id="tblModalTitle">표 삽입</h2>
+        <div class="hx-modal-row">
+          <div>
+            <label for="tblRows">행 수</label>
+            <input type="number" id="tblRows" min="1" max="50" value="3" />
+          </div>
+          <div>
+            <label for="tblCols">열 수</label>
+            <input type="number" id="tblCols" min="1" max="20" value="3" />
+          </div>
+        </div>
+        <label><input type="checkbox" id="tblHeader" checked /> 첫 행을 머리글로 지정</label>
+        <div class="hx-modal-actions">
+          <button class="btn" id="tblCancel">취소</button>
+          <button class="btn primary" id="tblApply">삽입</button>
+        </div>
+      </div>
+    </div>
+
     <div id="loading">
       <div class="spin"></div>
       <div id="loadmsg">문서 읽는 중…</div>
@@ -597,12 +1072,15 @@
     <!--
 INLINE MODULE MAP (no build or server required)
   hxBundle           third-party parser bundle; keep minified and preserve licenses
-  viewer-core        shared typography; HWPViewer namespace
+  viewer-core        shared typography & document semantics; HWPViewer namespace
+  equation-renderer  HWP/LaTeX equation script parser and DOM renderer
   font-storage       IndexedDB font persistence
-  document-layout    shared pagination and zoom-aware line fitting
+  document-layout    shared pagination, multi-column layout and zoom-aware line fitting
   hwpx-distribution  distribution-document decoding
   hwpx-renderer      XML parser and renderer
   hwp-renderer       binary parser and renderer
+  hwpx-writer        HWPX ZIP/XML serializer and standalone HTML exporter
+  document-editor    rich editing toolbar, undo/redo, table tools and modals
   viewer-controller  file lifecycle, Worker, display and event wiring
   reader-tools       search, page navigation and text export
 -->
@@ -713,6 +1191,39 @@ cfb/cfb.js:
         },
         appliesToPage(apply, pageNumber) {
           return apply === 1 ? pageNumber % 2 === 0 : apply === 2 ? pageNumber % 2 === 1 : true;
+        },
+        columnDef(raw) {
+          if (!raw) return null;
+          const count = Math.max(1, Math.min(255, Math.trunc(Number(raw.count) || 1)));
+          const tRaw = String(raw.type ?? "").toUpperCase();
+          const type = raw.type === 1 || tRaw === "BALANCEDNEWSPAPER" || tRaw === "DISTRIBUTE" || tRaw === "BALANCED"
+            ? "balanced"
+            : raw.type === 2 || tRaw === "PARALLEL"
+              ? "parallel"
+              : "normal";
+          const dRaw = String(raw.direction ?? "").toUpperCase();
+          const direction = raw.direction === 1 || dRaw === "RIGHT"
+            ? "right"
+            : raw.direction === 2 || dRaw === "MIRROR"
+              ? "mirror"
+              : "left";
+          const sameWidth = raw.sameWidth !== false;
+          const spacing = Number.isFinite(Number(raw.spacing)) ? Math.max(0, Number(raw.spacing)) : 1134;
+          const widths = Array.isArray(raw.widths) ? raw.widths.slice(0, count).map(n => Math.max(0, Number(n) || 0)) : [];
+          const gaps = Array.isArray(raw.gaps) ? raw.gaps.slice(0, count).map(n => Math.max(0, Number(n) || 0)) : [];
+          return Object.freeze({
+            count,
+            type,
+            direction,
+            sameWidth,
+            spacing,
+            widths,
+            gaps,
+            proportional: !!raw.proportional && widths.length === count && widths.some(w => w > 0),
+            separatorType: raw.separatorType || "none",
+            separatorWidthMm: Number.isFinite(Number(raw.separatorWidthMm)) ? Number(raw.separatorWidthMm) : 0.12,
+            separatorColor: raw.separatorColor || "#000000",
+          });
         },
       });
       window.HWPViewer.Typography = (function () {
@@ -883,6 +1394,643 @@ cfb/cfb.js:
           applyCharacter,
           applyLanguageStyles,
         });
+      })();
+    </script>
+    <script id="equation-renderer">
+      /* HWP / LaTeX equation script parser and pure-DOM renderer.
+         Symbol classification and case sensitivity follow rhwp's equation/symbols.rs model. */
+      window.HWPViewer.Equation = (function () {
+        "use strict";
+        const MAX_TOKENS = 2000;
+        const MAX_DEPTH = 32;
+
+        const GREEK_LOWER = {
+          alpha:"α", beta:"β", gamma:"γ", delta:"δ", epsilon:"ε", varepsilon:"ϵ",
+          zeta:"ζ", eta:"η", theta:"θ", vartheta:"ϑ", iota:"ι", kappa:"κ",
+          lambda:"λ", mu:"μ", nu:"ν", xi:"ξ", omicron:"ο", pi:"π", varpi:"ϖ",
+          rho:"ρ", varrho:"ϱ", sigma:"σ", varsigma:"ς", tau:"τ", upsilon:"υ",
+          phi:"φ", varphi:"ϕ", chi:"χ", psi:"ψ", omega:"ω",
+        };
+        const GREEK_UPPER = {
+          Alpha:"Α", Beta:"Β", Gamma:"Γ", Delta:"Δ", Epsilon:"Ε", Zeta:"Ζ",
+          Eta:"Η", Theta:"Θ", Iota:"Ι", Kappa:"Κ", Lambda:"Λ", Mu:"Μ",
+          Nu:"Ν", Xi:"Ξ", Omicron:"Ο", Pi:"Π", Rho:"Ρ", Sigma:"Σ", Tau:"Τ",
+          Upsilon:"Υ", varupsilon:"ϒ", Phi:"Φ", Chi:"Χ", Psi:"Ψ", Omega:"Ω",
+        };
+        const SPECIAL = {
+          INF:"∞", INFTY:"∞", ALEPH:"ℵ", HBAR:"ℏ", IMATH:"ı", JMATH:"ȷ",
+          ELL:"ℓ", LITER:"ℓ", WP:"℘", IMAG:"ℑ", REIMAGE:"ℜ", ANGSTROM:"Å",
+          MHO:"℧", OHM:"Ω", CDOTS:"⋯", LDOTS:"…", VDOTS:"⋮", DDOTS:"⋱", DOTS:"…",
+          QUAD:"\u2003", QQUAD:"\u2003\u2003", THINSPACE:"\u2009",
+          MEDSPACE:"\u205f", THICKSPACE:"\u2004", NEGSPACE:"", ENSPACE:"\u2002",
+          TRIANGLE:"△", TRIANGLED:"▽", ANGLE:"∠", MSANGLE:"∡", SANGLE:"∢",
+          RTANGLE:"⊾", BOT:"⊥", TOP:"⊤", LAPLACE:"ℒ", CENTIGRADE:"℃",
+          FAHRENHEIT:"℉", DEG:"°", PRIME:"′", LSLANT:"/", RSLANT:"\\",
+          ATT:"@", HUND:"‰", THOU:"‱", WELL:"♯", BASE:"△", BENZENE:"⌬",
+          NABLA:"∇", PARTIAL:"∂", EMPTYSET:"∅",
+        };
+        const OPERATORS = {
+          TIMES:"×", DIV:"÷", DIVDE:"÷", DIVIDE:"÷", PLUSMINUS:"±", MINUSPLUS:"∓",
+          CDOT:"⋅", CIRC:"∘", BULLET:"∙", AST:"∗", STAR:"★", DSUM:"⊞",
+          NEQ:"≠", NE:"≠", "!=":"≠", LE:"≤", LEQ:"≤", "<=":"≤", GE:"≥", GEQ:"≥", ">=":"≥",
+          "<<":"≪", ">>":"≫", LL:"≪", GG:"≫", LLL:"⋘", "<<<":"⋘", GGG:"⋙", ">>>":"⋙",
+          APPROX:"≈", SIM:"∼", SIMEQ:"≃", CONG:"≅", EQUIV:"≡", "==":"≡",
+          ASYMP:"≍", DOTEQ:"≐", PROPTO:"∝",
+          UNION:"∪", SMALLUNION:"∪", CUP:"∪", INTER:"∩", SMALLINTER:"∩", CAP:"∩",
+          SUBSET:"⊂", SUPERSET:"⊃", SUBSETEQ:"⊆", SUPSETEQ:"⊇",
+          SQSUBSET:"⊏", SQSUPSET:"⊐", SQSUBSETEQ:"⊑", SQSUPSETEQ:"⊒",
+          IN:"∈", NOTIN:"∉", OWNS:"∋", NI:"∋", PREC:"≺", SUCC:"≻",
+          FORALL:"∀", EXIST:"∃", EXISTS:"∃", NEXISTS:"∄", LNOT:"¬", NEG:"¬",
+          WEDGE:"∧", LAND:"∧", VEE:"∨", LOR:"∨", XOR:"⊻",
+          THEREFORE:"∴", BECAUSE:"∵", IDENTICAL:"∷", VDASH:"⊢", HLEFT:"⊣",
+          MODELS:"⊨", DAGGER:"†", DDAGGER:"‡", BIGCIRC:"○", DIAMOND:"◇", ISO:"⋄",
+          OPLUS:"⊕", OTIMES:"⊗", PERP:"⊥", "+-":"±", "-+":"∓",
+        };
+        const BIG_OPS = {
+          INT:"∫", INTEGRAL:"∫", SMALLINT:"∫", DINT:"∬", IINT:"∬",
+          TINT:"∭", IIINT:"∭", OINT:"∮", SMALLOINT:"∮", ODINT:"∯", OTINT:"∰",
+          SUM:"∑", SMALLSUM:"Σ", PROD:"∏", SMALLPROD:"∏", COPROD:"∐", SMCOPROD:"∐",
+          AMALG:"∐", BIGCUP:"∪", BIGCAP:"∩", SQCUP:"⊔", BIGSQCUP:"⊔",
+          SQCAP:"⊓", BIGSQCAP:"⊓", UPLUS:"⊎", BIGUPLUS:"⊎",
+          BIGWEDGE:"⋀", BIGVEE:"⋁", BIGOPLUS:"⊕", BIGOTIMES:"⊗",
+          ODOT:"⊙", BIGODOT:"⊙", OMINUS:"⊖", BIGOMINUS:"⊖",
+          ODIV:"⊘", BIGODIV:"⊘", OSLASH:"⊘",
+        };
+        const ARROWS = {
+          larrow:"←", rarrow:"→", uparrow:"↑", downarrow:"↓", lrarrow:"↔", udarrow:"↕",
+          LARROW:"⇐", RARROW:"⇒", UPARROW:"⇑", DOWNARROW:"⇓", LRARROW:"⇔", UDARROW:"⇕",
+          nwarrow:"↖", nearrow:"↗", swarrow:"↙", searrow:"↘",
+          NWARROW:"↖", NEARROW:"↗", SWARROW:"↙", SEARROW:"↘",
+          mapsto:"↦", hookleft:"↩", hookright:"↪",
+          longrightarrow:"⟶", longleftarrow:"⟵", Longrightarrow:"⟹",
+          Longleftarrow:"⟸", longmapsto:"⟼",
+          leftarrow:"←", rightarrow:"→", to:"→", gets:"←",
+          Leftarrow:"⇐", Rightarrow:"⇒", implies:"⇒", iff:"⇔",
+          leftrightarrow:"↔", Leftrightarrow:"⇔",
+          vert:"|", VERT:"‖", Vert:"‖",
+        };
+        const BRACKETS = {
+          LBRACE:"{", RBRACE:"}", LCEIL:"⌈", RCEIL:"⌉", LFLOOR:"⌊", RFLOOR:"⌋",
+          LANGLE:"⟨", RANGLE:"⟩", LVERT:"|", RVERT:"|",
+        };
+        const FUNCTIONS = new Set([
+          "sin","cos","tan","cot","sec","csc","arcsin","arccos","arctan",
+          "sinh","cosh","tanh","coth","log","ln","lg","exp","det","dim",
+          "ker","hom","arg","deg","gcd","lcm","max","min","mod","sup","inf",
+          "lim","Lim","limsup","liminf","Pr",
+        ]);
+        const ACCENTS = {
+          hat:"^", widehat:"^", check:"ˇ", tilde:"~", widetilde:"~",
+          acute:"´", grave:"`", dot:"˙", ddot:"¨", bar:"¯",
+          vec:"→", overrightarrow:"→", overleftarrow:"←", dyad:"↔", arch:"⌢", overbrace:"⏞",
+        };
+        const DECO_CLASS = {
+          box:"hx-eq-box", overline:"hx-eq-overline", underline:"hx-eq-underline",
+          under:"hx-eq-underline", not:"hx-eq-strike", underbrace:"hx-eq-underline",
+        };
+        const REL_CHARS = new Set(["=","<",">","≤","≥","≠","≈","≡","∼","∝","⊂","⊃","⊆","⊇","⊥","⊤","∥","∴","∵"]);
+        const OP_CHARS = new Set(["+","-","−","±","∓","×","÷","∙","⋅",":"]);
+        const BIG_OP_KEYS_LOWER = new Set(["sum","prod","coprod","bigcup","bigcap","bigwedge","bigvee","bigoplus","bigotimes","int","iint","iiint","oint"]);
+        const MAT_DELIMS = {
+          PMATRIX:["(",")"], BMATRIX:["[","]"], DMATRIX:["|","|"], VMATRIX:["‖","‖"],
+          CASES:["{",""],
+        };
+        const MAT_CMDS = new Set(["MATRIX","PMATRIX","BMATRIX","DMATRIX","VMATRIX","SMALLMATRIX","CASES","PILE","LPILE","RPILE","EQALIGN"]);
+        const FONT_CMDS = new Set(["rm","it","bold","mathrm","mathit","mathbf","mathbb","mathcal","mathfrak","mathsf","mathtt","textbf","textrm","textit"]);
+
+        function lookupSymbol(cmd) {
+          if (cmd === "MINUSPLUS") return "∓";
+          if (cmd.toUpperCase() === "MINUSPLUS") return null;
+          if (GREEK_LOWER[cmd]) return GREEK_LOWER[cmd];
+          if (GREEK_UPPER[cmd]) return GREEK_UPPER[cmd];
+          if (SPECIAL[cmd]) return SPECIAL[cmd];
+          if (OPERATORS[cmd]) return OPERATORS[cmd];
+          if (BIG_OPS[cmd]) return BIG_OPS[cmd];
+          if (ARROWS[cmd]) return ARROWS[cmd];
+          if (BRACKETS[cmd]) return BRACKETS[cmd];
+          const up = cmd.toUpperCase();
+          if (up !== cmd) {
+            if (BIG_OP_KEYS_LOWER.has(cmd) && BIG_OPS[up]) return BIG_OPS[up];
+            if (SPECIAL[up]) return SPECIAL[up];
+            if (OPERATORS[up]) return OPERATORS[up];
+            if (BIG_OPS[up]) return BIG_OPS[up];
+            if (BRACKETS[up]) return BRACKETS[up];
+          }
+          if (cmd.length >= 2 && cmd === up && /^[A-Z]+$/.test(cmd)) {
+            const cap = cmd[0] + cmd.slice(1).toLowerCase();
+            if (GREEK_UPPER[cap]) return GREEK_UPPER[cap];
+          }
+          return null;
+        }
+        function isBigOpCmd(cmd) {
+          const up = cmd.toUpperCase();
+          return !!(BIG_OPS[cmd] || (BIG_OP_KEYS_LOWER.has(cmd) && BIG_OPS[up]));
+        }
+
+        function tokenize(src) {
+          const tokens = [];
+          let i = 0;
+          const n = src.length;
+          while (i < n && tokens.length < MAX_TOKENS) {
+            let ch = src[i];
+            if (ch === "\uE04D") ch = "|";
+            if (/\s/.test(ch)) { i++; continue; }
+            if (ch === "~") { tokens.push({ t:"sp", v:"\u00A0" }); i++; continue; }
+            if (ch === "`") { tokens.push({ t:"sp", v:"\u2009" }); i++; continue; }
+            if (ch === '"') {
+              let j = i + 1, s = "";
+              while (j < n && src[j] !== '"') { s += src[j++]; }
+              tokens.push({ t:"str", v:s });
+              i = j < n ? j + 1 : j;
+              continue;
+            }
+            if (ch === "\\" && i + 1 < n) {
+              if (src[i + 1] === "\\") { tokens.push({ t:"hash" }); i += 2; continue; }
+              if (/[A-Za-z]/.test(src[i + 1])) {
+                let j = i + 1;
+                while (j < n && /[A-Za-z]/.test(src[j])) j++;
+                tokens.push({ t:"word", v:src.slice(i + 1, j), latex:true });
+                i = j;
+                continue;
+              }
+              tokens.push({ t:"sym", v:src[i + 1] });
+              i += 2;
+              continue;
+            }
+            if (ch === "{") { tokens.push({ t:"lbrace" }); i++; continue; }
+            if (ch === "}") { tokens.push({ t:"rbrace" }); i++; continue; }
+            if (ch === "^") { tokens.push({ t:"sup" }); i++; continue; }
+            if (ch === "_") { tokens.push({ t:"sub" }); i++; continue; }
+            if (ch === "#") { tokens.push({ t:"hash" }); i++; continue; }
+            if (ch === "&") { tokens.push({ t:"amp" }); i++; continue; }
+            const tri = src.slice(i, i + 3);
+            if (tri === "<<<" || tri === ">>>") {
+              tokens.push({ t:"op", v:OPERATORS[tri] }); i += 3; continue;
+            }
+            const bi = src.slice(i, i + 2);
+            if (bi === "!=" || bi === "<=" || bi === ">=" || bi === "==" || bi === "<<" || bi === ">>" || bi === "+-" || bi === "-+") {
+              tokens.push({ t:"op", v:OPERATORS[bi] }); i += 2; continue;
+            }
+            if (/[0-9]/.test(ch)) {
+              let j = i;
+              while (j < n && /[0-9.]/.test(src[j])) j++;
+              tokens.push({ t:"num", v:src.slice(i, j) });
+              i = j;
+              continue;
+            }
+            if (/[A-Za-z]/.test(ch)) {
+              let j = i;
+              while (j < n && /[A-Za-z]/.test(src[j])) j++;
+              tokens.push({ t:"word", v:src.slice(i, j) });
+              i = j;
+              continue;
+            }
+            tokens.push({ t:"sym", v:ch === "-" ? "−" : ch });
+            i++;
+          }
+          return tokens;
+        }
+
+        function parse(tokens) {
+          let pos = 0;
+          const peek = (k = 0) => tokens[pos + k] || null;
+          const take = () => tokens[pos++] || null;
+          const kw = (k = 0) => {
+            const tok = peek(k);
+            return tok && tok.t === "word" ? tok.v.toUpperCase() : "";
+          };
+
+          function parseExpr(stop, depth) {
+            if (depth > MAX_DEPTH) return [];
+            let nodes = [];
+            while (pos < tokens.length) {
+              const tok = peek();
+              if (!tok || tok.t === "rbrace" || tok.t === "hash" || tok.t === "amp") break;
+              const u = kw();
+              if (stop && stop.has(u)) break;
+              if (u === "OVER" || u === "ATOP" || u === "CHOOSE") {
+                take();
+                const numer = nodes.length ? [nodes.pop()] : [];
+                const denGroup = parseGroup(depth + 1);
+                const fracNode = {
+                  k: u === "CHOOSE" ? "delim" : "frac",
+                  left: "(", right: ")", atop: u !== "OVER",
+                  num: u === "CHOOSE" ? undefined : numer,
+                  den: u === "CHOOSE" ? undefined : denGroup,
+                  body: u === "CHOOSE" ? [{ k:"frac", atop:true, num:numer, den:denGroup }] : undefined,
+                };
+                nodes.push(fracNode);
+                continue;
+              }
+              const item = parseAtomWithScripts(depth + 1);
+              if (item) nodes.push(item);
+              else break;
+            }
+            return nodes;
+          }
+
+          function parseGroup(depth) {
+            if (depth > MAX_DEPTH) return [];
+            const tok = peek();
+            if (!tok) return [];
+            if (tok.t === "lbrace") {
+              take();
+              const body = parseExpr(null, depth + 1);
+              if (peek()?.t === "rbrace") take();
+              return body;
+            }
+            const a = parseAtom(depth + 1);
+            return a ? [a] : [];
+          }
+
+          function parseAtomWithScripts(depth) {
+            if (depth > MAX_DEPTH) return null;
+            let base = parseAtom(depth);
+            if (!base) return null;
+            let sub = null, sup = null;
+            while (pos < tokens.length) {
+              const tok = peek();
+              const u = kw();
+              if (tok && tok.t === "sub") { take(); sub = parseGroup(depth + 1); }
+              else if (tok && tok.t === "sup") { take(); sup = parseGroup(depth + 1); }
+              else if (u === "SUB") { take(); sub = parseGroup(depth + 1); }
+              else if (u === "SUP") { take(); sup = parseGroup(depth + 1); }
+              else if (u === "FROM") { take(); sub = parseExpr(new Set(["TO", "OVER", "ATOP", "RIGHT", "SUB", "SUP"]), depth + 1); }
+              else if (u === "TO") { take(); sup = parseExpr(new Set(["FROM", "OVER", "ATOP", "RIGHT", "SUB", "SUP"]), depth + 1); }
+              else break;
+            }
+            if (sub !== null || sup !== null) {
+              if (base.k === "bigop" || base.k === "lim") return { ...base, sub, sup };
+              return { k:"script", base, sub, sup };
+            }
+            return base;
+          }
+
+          function parseMatrix(cmd, depth) {
+            const rows = [];
+            const hasBrace = peek()?.t === "lbrace";
+            if (hasBrace) take();
+            while (pos < tokens.length) {
+              if (hasBrace && peek()?.t === "rbrace") { take(); break; }
+              if (!hasBrace && kw() === "END") { take(); break; }
+              const row = [];
+              while (pos < tokens.length) {
+                const cell = parseExpr(hasBrace ? null : new Set(["END"]), depth + 1);
+                row.push(cell);
+                if (peek()?.t === "amp") { take(); continue; }
+                break;
+              }
+              rows.push(row);
+              if (peek()?.t === "hash") { take(); continue; }
+              if (!hasBrace) break;
+            }
+            const align = cmd === "CASES" || cmd === "LPILE" ? "left" : cmd === "RPILE" ? "right" : "center";
+            const mat = { k:"mat", rows, align };
+            const d = MAT_DELIMS[cmd];
+            return d ? { k:"delim", left:d[0], right:d[1], body:[mat] } : mat;
+          }
+
+          function parseAtom(depth) {
+            if (depth > MAX_DEPTH) return null;
+            const tok = peek();
+            if (!tok || tok.t === "rbrace" || tok.t === "hash" || tok.t === "amp") return null;
+            if (tok.t === "lbrace") return { k:"group", body:parseGroup(depth + 1) };
+            if (tok.t === "sp") { take(); return { k:"sp", v:tok.v }; }
+            if (tok.t === "str") { take(); return { k:"rm", v:tok.v }; }
+            if (tok.t === "num") { take(); return { k:"num", v:tok.v }; }
+            if (tok.t === "op") { take(); return { k:"op", v:tok.v }; }
+            if (tok.t === "sub" || tok.t === "sup") {
+              take();
+              return { k:"script", base:{ k:"rm", v:"" }, sub: tok.t === "sub" ? parseGroup(depth + 1) : null, sup: tok.t === "sup" ? parseGroup(depth + 1) : null };
+            }
+            if (tok.t === "sym") {
+              take();
+              if (REL_CHARS.has(tok.v)) return { k:"rel", v:tok.v };
+              if (OP_CHARS.has(tok.v)) return { k:"op", v:tok.v };
+              return { k:"sym", v:tok.v };
+            }
+            if (tok.t === "word") {
+              const w = tok.v, u = w.toUpperCase();
+              take();
+              if (u === "LEFT") {
+                const dTok = take();
+                const left = !dTok ? "" : dTok.t === "sym" && dTok.v === "." ? "" : (dTok.t === "word" ? (lookupSymbol(dTok.v) || dTok.v) : dTok.v);
+                const body = parseExpr(new Set(["RIGHT"]), depth + 1);
+                let right = "";
+                if (kw() === "RIGHT") {
+                  take();
+                  const rTok = take();
+                  right = !rTok ? "" : rTok.t === "sym" && rTok.v === "." ? "" : (rTok.t === "word" ? (lookupSymbol(rTok.v) || rTok.v) : rTok.v);
+                }
+                return { k:"delim", left, right, body };
+              }
+              if (u === "RIGHT") return null;
+              if (u === "SQRT") {
+                let idx = null;
+                if (peek()?.t === "sym" && peek().v === "[") {
+                  take();
+                  idx = parseExpr(null, depth + 1);
+                  if (peek()?.t === "sym" && peek().v === "]") take();
+                }
+                return { k:"sqrt", idx, body:parseGroup(depth + 1) };
+              }
+              if (u === "ROOT") {
+                const idx = parseExpr(new Set(["OF"]), depth + 1);
+                if (kw() === "OF") take();
+                return { k:"sqrt", idx, body:parseGroup(depth + 1) };
+              }
+              if (u === "FRAC" || u === "DFRAC" || u === "TFRAC") {
+                return { k:"frac", atop:false, num:parseGroup(depth + 1), den:parseGroup(depth + 1) };
+              }
+              if (u === "BINOM") {
+                return { k:"delim", left:"(", right:")", body:[{ k:"frac", atop:true, num:parseGroup(depth + 1), den:parseGroup(depth + 1) }] };
+              }
+              if (MAT_CMDS.has(u)) return parseMatrix(u, depth + 1);
+              if (u === "OVERSET" || u === "STACKREL") {
+                return { k:"stack", top:parseGroup(depth + 1), body:parseGroup(depth + 1), bot:null };
+              }
+              if (u === "UNDERSET") {
+                return { k:"stack", top:null, bot:parseGroup(depth + 1), body:parseGroup(depth + 1) };
+              }
+              if (u === "REL" || u === "BUILDREL") {
+                const top = parseGroup(depth + 1);
+                const body = parseGroup(depth + 1);
+                return { k:"stack", top, body, bot:null };
+              }
+              if (u === "TEXT") {
+                const grp = parseGroup(depth + 1);
+                return { k:"rm", v:nodesToText(grp) };
+              }
+              if (u === "COLOR") {
+                const col = nodesToText(parseGroup(depth + 1)).trim();
+                const safe = /^(#[0-9a-f]{3,6}|[a-z]{3,20})$/i.test(col) ? col : "";
+                return { k:"color", color:safe, body:parseGroup(depth + 1) };
+              }
+              if (u === "BEGIN") {
+                const envName = nodesToText(parseGroup(depth + 1)).toUpperCase();
+                if (MAT_CMDS.has(envName)) return parseMatrix(envName, depth + 1);
+                return null;
+              }
+              if (FONT_CMDS.has(w) || FONT_CMDS.has(u.toLowerCase())) {
+                const fl = w.toLowerCase();
+                const cls = fl === "bold" || fl === "mathbf" || fl === "textbf" ? "hx-eq-bold"
+                  : fl === "it" || fl === "mathit" || fl === "textit" ? "hx-eq-var"
+                  : fl === "mathbb" ? "hx-eq-bb"
+                  : fl === "mathcal" ? "hx-eq-cal"
+                  : "hx-eq-rm";
+                return { k:"style", cls, body:parseGroup(depth + 1) };
+              }
+              if (ACCENTS[w] || ACCENTS[w.toLowerCase()]) {
+                return { k:"accent", mark:ACCENTS[w] || ACCENTS[w.toLowerCase()], body:parseGroup(depth + 1) };
+              }
+              if (DECO_CLASS[w.toLowerCase()]) {
+                return { k:"style", cls:DECO_CLASS[w.toLowerCase()], body:parseGroup(depth + 1) };
+              }
+              if (u === "LIM") return { k:"lim", v:w === "Lim" ? "Lim" : "lim", sub:null, sup:null };
+              if (isBigOpCmd(w)) return { k:"bigop", v:lookupSymbol(w), isInt:u.includes("INT"), sub:null, sup:null };
+              const sym = lookupSymbol(w);
+              if (sym) {
+                if (REL_CHARS.has(sym)) return { k:"rel", v:sym };
+                if (OP_CHARS.has(sym)) return { k:"op", v:sym };
+                return { k:"sym", v:sym };
+              }
+              if (FUNCTIONS.has(w) || FUNCTIONS.has(u.toLowerCase())) return { k:"fn", v:w };
+              return { k:"var", v:w };
+            }
+            return null;
+          }
+          return parseExpr(null, 0);
+        }
+
+        function nodesToText(nodes) {
+          return (nodes || []).map(n => {
+            if (!n) return "";
+            if (n.v !== undefined) return n.v;
+            if (n.body) return nodesToText(n.body);
+            if (n.num || n.den) return nodesToText(n.num) + "/" + nodesToText(n.den);
+            return "";
+          }).join("");
+        }
+
+        function el(doc, tag, cls, text) {
+          const e = doc.createElement(tag);
+          if (cls) e.className = cls;
+          if (text !== undefined && text !== null) e.textContent = text;
+          return e;
+        }
+
+        function renderNodes(nodes, doc) {
+          const frag = doc.createDocumentFragment();
+          for (const node of nodes || []) frag.appendChild(renderNode(node, doc));
+          return frag;
+        }
+
+        function renderNode(n, doc) {
+          if (!n) return doc.createTextNode("");
+          switch (n.k) {
+            case "sp": return el(doc, "span", "hx-eq-rm", n.v);
+            case "num": return el(doc, "span", "hx-eq-num", n.v);
+            case "rm": return el(doc, "span", "hx-eq-rm", n.v);
+            case "var": return el(doc, "span", "hx-eq-var", n.v);
+            case "fn": return el(doc, "span", "hx-eq-fn", n.v);
+            case "op": return el(doc, "span", "hx-eq-op", n.v);
+            case "rel": return el(doc, "span", "hx-eq-rel", n.v);
+            case "sym": return el(doc, "span", "hx-eq-rm", n.v);
+            case "group": {
+              const g = el(doc, "span", "hx-eq-group");
+              g.appendChild(renderNodes(n.body, doc));
+              return g;
+            }
+            case "style": {
+              const s = el(doc, "span", n.cls);
+              s.appendChild(renderNodes(n.body, doc));
+              return s;
+            }
+            case "color": {
+              const s = el(doc, "span", "hx-eq-group");
+              if (n.color) s.style.color = n.color;
+              s.appendChild(renderNodes(n.body, doc));
+              return s;
+            }
+            case "frac": {
+              const f = el(doc, "span", "hx-eq-frac" + (n.atop ? " hx-eq-atop" : ""));
+              const num = el(doc, "span", "hx-eq-num-part");
+              num.appendChild(renderNodes(n.num, doc));
+              const den = el(doc, "span", "hx-eq-den-part");
+              den.appendChild(renderNodes(n.den, doc));
+              f.appendChild(num); f.appendChild(den);
+              return f;
+            }
+            case "script": {
+              const wrap = el(doc, "span", "hx-eq-script");
+              const base = el(doc, "span", "hx-eq-script-base");
+              base.appendChild(renderNode(n.base, doc));
+              wrap.appendChild(base);
+              if (n.sup !== null && n.sub !== null) {
+                const stack = el(doc, "span", "hx-eq-script-stack");
+                const sup = el(doc, "span", "hx-eq-sup");
+                sup.appendChild(renderNodes(n.sup, doc));
+                const sub = el(doc, "span", "hx-eq-sub");
+                sub.appendChild(renderNodes(n.sub, doc));
+                stack.appendChild(sup); stack.appendChild(sub);
+                wrap.appendChild(stack);
+              } else if (n.sup !== null) {
+                const sup = el(doc, "sup", "hx-eq-sup");
+                sup.appendChild(renderNodes(n.sup, doc));
+                wrap.appendChild(sup);
+              } else if (n.sub !== null) {
+                const sub = el(doc, "sub", "hx-eq-sub");
+                sub.appendChild(renderNodes(n.sub, doc));
+                wrap.appendChild(sub);
+              }
+              return wrap;
+            }
+            case "bigop": {
+              if (n.isInt) {
+                const w = el(doc, "span", "hx-eq-int");
+                w.appendChild(el(doc, "span", "hx-eq-int-sym", n.v));
+                if (n.sub !== null || n.sup !== null) {
+                  const stack = el(doc, "span", "hx-eq-script-stack");
+                  const sup = el(doc, "span", "hx-eq-sup");
+                  if (n.sup !== null) sup.appendChild(renderNodes(n.sup, doc));
+                  const sub = el(doc, "span", "hx-eq-sub");
+                  if (n.sub !== null) sub.appendChild(renderNodes(n.sub, doc));
+                  stack.appendChild(sup); stack.appendChild(sub);
+                  w.appendChild(stack);
+                }
+                return w;
+              }
+              const w = el(doc, "span", "hx-eq-bigop");
+              if (n.sup !== null) {
+                const sup = el(doc, "span", "hx-eq-bigop-lim");
+                sup.appendChild(renderNodes(n.sup, doc));
+                w.appendChild(sup);
+              }
+              w.appendChild(el(doc, "span", "hx-eq-bigop-sym", n.v));
+              if (n.sub !== null) {
+                const sub = el(doc, "span", "hx-eq-bigop-lim");
+                sub.appendChild(renderNodes(n.sub, doc));
+                w.appendChild(sub);
+              }
+              return w;
+            }
+            case "lim": {
+              const w = el(doc, "span", "hx-eq-bigop");
+              if (n.sup !== null) {
+                const sup = el(doc, "span", "hx-eq-bigop-lim");
+                sup.appendChild(renderNodes(n.sup, doc));
+                w.appendChild(sup);
+              }
+              w.appendChild(el(doc, "span", "hx-eq-fn", n.v));
+              if (n.sub !== null) {
+                const sub = el(doc, "span", "hx-eq-bigop-lim");
+                sub.appendChild(renderNodes(n.sub, doc));
+                w.appendChild(sub);
+              }
+              return w;
+            }
+            case "sqrt": {
+              const w = el(doc, "span", "hx-eq-sqrt");
+              if (n.idx) {
+                const idx = el(doc, "span", "hx-eq-root-idx");
+                idx.appendChild(renderNodes(n.idx, doc));
+                w.appendChild(idx);
+              }
+              w.appendChild(el(doc, "span", "hx-eq-radical-sign", "√"));
+              const body = el(doc, "span", "hx-eq-radicand");
+              body.appendChild(renderNodes(n.body, doc));
+              w.appendChild(body);
+              return w;
+            }
+            case "delim": {
+              const w = el(doc, "span", "hx-eq-delim");
+              const tall = hasTallNode(n.body);
+              if (n.left) {
+                const l = el(doc, "span", "hx-eq-delim-ch", n.left);
+                if (tall) l.style.transform = "scaleY(1.6)";
+                w.appendChild(l);
+              }
+              const b = el(doc, "span", "hx-eq-group");
+              b.appendChild(renderNodes(n.body, doc));
+              w.appendChild(b);
+              if (n.right) {
+                const r = el(doc, "span", "hx-eq-delim-ch", n.right);
+                if (tall) r.style.transform = "scaleY(1.6)";
+                w.appendChild(r);
+              }
+              return w;
+            }
+            case "mat": {
+              const m = el(doc, "span", "hx-eq-mat" + (n.align === "left" ? " hx-eq-left" : n.align === "right" ? " hx-eq-right" : ""));
+              for (const row of n.rows) {
+                const tr = doc.createElement("span");
+                for (const cell of row) {
+                  const td = doc.createElement("span");
+                  td.appendChild(renderNodes(cell, doc));
+                  tr.appendChild(td);
+                }
+                m.appendChild(tr);
+              }
+              return m;
+            }
+            case "accent": {
+              const w = el(doc, "span", "hx-eq-accent");
+              w.appendChild(el(doc, "span", "hx-eq-accent-mark", n.mark));
+              const b = el(doc, "span", "hx-eq-group");
+              b.appendChild(renderNodes(n.body, doc));
+              w.appendChild(b);
+              return w;
+            }
+            case "stack": {
+              const w = el(doc, "span", "hx-eq-stack");
+              if (n.top) {
+                const t = el(doc, "span", "hx-eq-stack-top");
+                t.appendChild(renderNodes(n.top, doc));
+                w.appendChild(t);
+              }
+              const b = el(doc, "span", "hx-eq-group");
+              b.appendChild(renderNodes(n.body, doc));
+              w.appendChild(b);
+              if (n.bot) {
+                const bt = el(doc, "span", "hx-eq-stack-bot");
+                bt.appendChild(renderNodes(n.bot, doc));
+                w.appendChild(bt);
+              }
+              return w;
+            }
+            default: return doc.createTextNode("");
+          }
+        }
+
+        function hasTallNode(nodes) {
+          return (nodes || []).some(n => n && (n.k === "frac" || n.k === "mat" || n.k === "bigop" || n.k === "delim" || hasTallNode(n.body)));
+        }
+
+        function render(script, doc) {
+          const docRef = doc || document;
+          const raw = String(script || "").trim();
+          const s = el(docRef, "span", "hx-eq");
+          s.dataset.eqScript = raw;
+          s.setAttribute("contenteditable", "false");
+          if (!raw) {
+            s.classList.add("hx-eq-fallback");
+            s.textContent = "[수식]";
+            return s;
+          }
+          try {
+            const tokens = tokenize(raw);
+            const ast = parse(tokens);
+            if (!ast.length) throw new Error("empty");
+            s.appendChild(renderNodes(ast, docRef));
+            s.title = raw;
+          } catch (e) {
+            s.classList.add("hx-eq-fallback");
+            s.textContent = raw;
+          }
+          return s;
+        }
+
+        return Object.freeze({ render, tokenize, parse, lookupSymbol });
       })();
     </script>
     <script id="font-storage">
@@ -1075,21 +2223,143 @@ cfb/cfb.js:
 
         // Stored line coordinates are points; all source placement uses this conversion.
         const POINT_TO_PX = 96 / 72;
-        function createSourcePager(openPage, currentPage) {
-          let lastY = null;
-          return {
-            cur: currentPage,
-            beforeParagraph(breaks, y) {
-              if (currentPage()?.childNodes.length &&
-                  (breaks.page || breaks.column || (y !== null && lastY !== null && y < lastY))) {
-                lastY = null;
-                return openPage();
+        function applyColDefStyles(colsEl, colDef, pageNumber, u2px) {
+          const count = colDef.count;
+          const reverse = colDef.direction === "right" || (colDef.direction === "mirror" && pageNumber % 2 === 0);
+          colsEl.style.flexDirection = reverse ? "row-reverse" : "row";
+          const sepType = colDef.separatorType && colDef.separatorType !== "none" ? colDef.separatorType : null;
+          const sepWidthPx = Math.max(0.5, (colDef.separatorWidthMm || 0.12) * 96 / 25.4);
+          const sepColor = colDef.separatorColor || "#000000";
+          const cols = Array.from(colsEl.children).filter(c => c.classList.contains("hx-col"));
+          // Remove old separators before inserting fresh ones (idempotent for parity updates)
+          Array.from(colsEl.querySelectorAll(":scope > .hx-col-sep")).forEach(s => s.remove());
+          const gapPx = (colDef.spacing || 0) * (u2px || 1 / 75);
+          const useProp = colDef.proportional && colDef.widths.length === count;
+          let totalProp = 0;
+          if (useProp) {
+            for (let i = 0; i < count; i++) {
+              totalProp += (colDef.widths[i] || 0) + (i < count - 1 ? (colDef.gaps[i] || 0) : 0);
+            }
+          }
+          cols.forEach((col, i) => {
+            if (useProp && totalProp > 0) {
+              col.style.flex = "0 0 " + ((colDef.widths[i] / totalProp) * 100).toFixed(4) + "%";
+            } else {
+              col.style.flex = "1 1 0";
+            }
+            if (i < cols.length - 1) {
+              const g = useProp && totalProp > 0
+                ? ((colDef.gaps[i] || 0) / totalProp) * 100 + "%"
+                : gapPx + "px";
+              const sep = colsEl.ownerDocument.createElement("div");
+              sep.className = "hx-col-sep";
+              sep.style.width = g;
+              if (sepType) {
+                const line = colsEl.ownerDocument.createElement("span");
+                line.style.borderLeft = sepWidthPx.toFixed(2) + "px " + sepType + " " + sepColor;
+                sep.appendChild(line);
               }
-              return currentPage();
+              colsEl.insertBefore(sep, cols[i + 1]);
+            }
+          });
+        }
+
+        function createColumnBox(card, colDef, docRef) {
+          const doc = docRef || card.ownerDocument;
+          const wrap = doc.createElement("div");
+          wrap.className = "hx-cols";
+          wrap.dataset.colCount = String(colDef.count);
+          for (let i = 0; i < colDef.count; i++) {
+            const c = doc.createElement("div");
+            c.className = "hx-col";
+            c.dataset.colIndex = String(i);
+            wrap.appendChild(c);
+          }
+          applyColDefStyles(wrap, colDef, 1, 1 / 75);
+          card.appendChild(wrap);
+          return wrap;
+        }
+
+        function createSourcePager(openPage, currentPage, getColDef) {
+          let lastY = null;
+          let colIndex = 0;
+          let colBox = null;
+          let curTarget = null;
+          const activeColDef = () => (typeof getColDef === "function" ? getColDef() : null);
+          function ensureTarget() {
+            const page = currentPage();
+            const cd = activeColDef();
+            if (!cd || cd.count <= 1) {
+              colBox = null;
+              colIndex = 0;
+              curTarget = page;
+              return page;
+            }
+            if (!colBox || !page || !page.contains(colBox) || Number(colBox.dataset.colCount) !== cd.count) {
+              colBox = createColumnBox(page, cd, page.ownerDocument);
+              colBox._colDef = cd;
+              colIndex = 0;
+            }
+            const cols = Array.from(colBox.children).filter(c => c.classList.contains("hx-col"));
+            curTarget = cols[Math.min(colIndex, cols.length - 1)] || page;
+            return curTarget;
+          }
+          function openNewPage() {
+            lastY = null;
+            colBox = null;
+            colIndex = 0;
+            const p = openPage();
+            return ensureTarget() || p;
+          }
+          function advanceColumn() {
+            const cd = activeColDef();
+            if (cd && cd.count > 1 && colBox && colIndex + 1 < cd.count) {
+              colIndex++;
+              lastY = null;
+              return ensureTarget();
+            }
+            return openNewPage();
+          }
+          return {
+            cur() {
+              return curTarget && currentPage()?.contains(curTarget) ? curTarget : ensureTarget();
+            },
+            beforeParagraph(breaks, y) {
+              const page = currentPage();
+              const target = ensureTarget();
+              const hasContent = !!(target?.childNodes.length || (colBox && colIndex > 0));
+              if (breaks.page && page?.childNodes.length && (hasContent || colBox?.textContent.length || colBox?.querySelector("table,img,svg"))) {
+                return openNewPage();
+              }
+              if (breaks.column && target?.childNodes.length) {
+                return advanceColumn();
+              }
+              if (y !== null && lastY !== null && y < lastY && target?.childNodes.length) {
+                return advanceColumn();
+              }
+              return ensureTarget();
             },
             shouldBreak(y) { return lastY !== null && y < lastY; },
             mark(y) { lastY = y; },
-            page() { lastY = null; return openPage(); },
+            page() { return openNewPage(); },
+            column() { return advanceColumn(); },
+            syncColDef() {
+              const cd = activeColDef();
+              const page = currentPage();
+              if (!page) return;
+              if (cd && cd.count > 1) {
+                if (!colBox || Number(colBox.dataset.colCount) !== cd.count) {
+                  colBox = createColumnBox(page, cd, page.ownerDocument);
+                  colBox._colDef = cd;
+                  colIndex = 0;
+                  lastY = null;
+                }
+              } else {
+                colBox = null;
+                colIndex = 0;
+              }
+              ensureTarget();
+            },
           };
         }
 
@@ -1163,7 +2433,7 @@ cfb/cfb.js:
         // A complete source page owns its geometry. Browser font metrics must not
         // move subsequent paragraphs or change its page count.
         function alignSourcePages(root) {
-          const cards = Array.from(root.querySelectorAll(".hx-pagecard"));
+          const cards = Array.from(root.querySelectorAll(".hx-pagecard")).filter(card => !card.querySelector(":scope > .hx-cols"));
           const plans = cards.map(card => ({ card, units: Array.from(card.children).filter(unit =>
             !unit.matches(".hx-runhead,.hx-runfoot")) }));
           plans.forEach(function ({card, units}) {
@@ -1348,7 +2618,7 @@ cfb/cfb.js:
           };
           for (var ci = 0; ci < cards.length; ci++) {
             var card = cards[ci];
-            if (card.dataset.sourcePage === "1") continue;
+            if (card.dataset.sourcePage === "1" || card.querySelector(":scope > .hx-cols")) continue;
             // 카드 높이는 A4 최소높이에 가려지므로 '자식 높이 합'으로 실제 내용량을 잰다
             var sumH = 0, previousBottom = 0;
             for (var sm = 0; sm < card.children.length; sm++) {
@@ -1648,11 +2918,62 @@ cfb/cfb.js:
             }
           }
           const model = window.HWPViewer.DocumentModel;
+          const contentHpx = (pi.h - pi.mt - pi.mb) * info.U2PX;
+          const colLimit = contentHpx + MEASUREMENT_TOLERANCE;
+          const reflowTargets = Array.from(root.querySelectorAll(".hx-pagecard"));
+          for (let ci = 0; ci < reflowTargets.length; ci++) {
+            const card = reflowTargets[ci];
+            const box = card.querySelector(":scope > .hx-cols");
+            if (!box || !box._colDef || box._colDef.count <= 1) continue;
+            const cd = box._colDef;
+            applyColDefStyles(box, cd, (info.pageOffset || 0) + ci + 1, info.U2PX);
+            const cols = Array.from(box.children).filter(c => c.classList.contains("hx-col"));
+            for (let k = 0; k < cols.length; k++) {
+              const col = cols[k];
+              if (col.scrollHeight <= colLimit) continue;
+              const items = Array.from(col.children);
+              let used = 0, overflowFrom = -1;
+              for (let idx = 0; idx < items.length; idx++) {
+                const it = items[idx];
+                const h = it.getBoundingClientRect().height || it.offsetHeight || 0;
+                const mt = parseFloat(getComputedStyle(it).marginTop) || 0;
+                if (used + mt + h > colLimit && idx > 0) {
+                  overflowFrom = idx;
+                  break;
+                }
+                used += mt + h;
+              }
+              if (overflowFrom > 0) {
+                let nextCol = cols[k + 1];
+                if (!nextCol) {
+                  const nextCard = card.ownerDocument.createElement("div");
+                  nextCard.className = "hx-pagecard";
+                  nextCard.style.cssText = card.style.cssText;
+                  nextCard.style.zoom = "";
+                  card.after(nextCard);
+                  const nextBox = createColumnBox(nextCard, cd, card.ownerDocument);
+                  nextBox._colDef = cd;
+                  reflowTargets.splice(ci + 1, 0, nextCard);
+                  nextCol = Array.from(nextBox.children).find(c => c.classList.contains("hx-col"));
+                }
+                const moved = items.slice(overflowFrom);
+                if (nextCol.firstChild) {
+                  const frag = card.ownerDocument.createDocumentFragment();
+                  moved.forEach(m => frag.appendChild(m));
+                  nextCol.insertBefore(frag, nextCol.firstChild);
+                } else {
+                  moved.forEach(m => nextCol.appendChild(m));
+                }
+              }
+            }
+          }
           const headerSources = Array.from(root.querySelectorAll(":scope > .hx-headersrc"));
           const footerSources = Array.from(root.querySelectorAll(":scope > .hx-footersrc"));
           const physicalCards = Array.from(root.querySelectorAll(".hx-pagecard"));
           physicalCards.forEach(function (card, index) {
             const pageNumber = (info.pageOffset || 0) + index + 1;
+            const colBox = card.querySelector(":scope > .hx-cols");
+            if (colBox && colBox._colDef) applyColDefStyles(colBox, colBox._colDef, pageNumber, info.U2PX);
             const insets = model.insets(pi, pageNumber);
             const padding = [insets.mt, insets.mr, insets.mb, insets.ml]
               .map(n => n * info.U2PX + "px").join(" ");
@@ -1711,7 +3032,7 @@ cfb/cfb.js:
           }
           return Object.freeze({ schedule, flush, cancel });
         }
-        return Object.freeze({ layoutSection, fitLines, createFitter, createSourcePager, contentAnchor });
+        return Object.freeze({ layoutSection, fitLines, createFitter, createSourcePager, contentAnchor, applyColDefStyles, createColumnBox });
       })();
     </script>
     <script id="hwpx-distribution">
@@ -2508,15 +3829,7 @@ cfb/cfb.js:
         function eqSpan(node, doc) {
           var sc = firstByLn(node, "script");
           var t = sc ? (sc.textContent || "").trim() : "";
-          var s = doc.createElement("span");
-          s.className = "hx-eq";
-          s.textContent = t ? t : "[수식]";
-          s.style.fontFamily = '"Times New Roman", serif';
-          s.style.fontStyle = "italic";
-          s.style.background = "#f4f6fa";
-          s.style.padding = "0 3px";
-          s.style.borderRadius = "2px";
-          return s;
+          return window.HWPViewer.Equation.render(t, doc);
         }
 
         function renderParagraph(p, ctx, env) {
@@ -2837,12 +4150,44 @@ cfb/cfb.js:
                 }
               }
 
+              var parseColPr = function (cpEl) {
+                if (!cpEl) return null;
+                var colLine = firstByLn(cpEl, "colLine");
+                var colSzs = childrenByLn(cpEl, "colSz");
+                var widths = [], gaps = [];
+                colSzs.forEach(function (sz) {
+                  widths.push(num(sz, "width", 0));
+                  gaps.push(num(sz, "gap", 0));
+                });
+                var sameSz = attr(cpEl, "sameSz", "1");
+                var sameWidth = !(sameSz === "0" || String(sameSz).toLowerCase() === "false");
+                var lt = colLine ? attr(colLine, "type", "NONE").toUpperCase() : "NONE";
+                var sepType = ({ SOLID: "solid", DASH: "dashed", DOT: "dotted", DOUBLE_SLIM: "double", DASH_DOT: "dashed", DASH_DOT_DOT: "dotted" })[lt] || "none";
+                var sepW = colLine ? parseFloat(attr(colLine, "width", "0.12")) : 0.12;
+                return window.HWPViewer.DocumentModel.columnDef({
+                  type: attr(cpEl, "type", "NEWSPAPER"),
+                  direction: attr(cpEl, "layout", "LEFT"),
+                  count: num(cpEl, "colCount", 1),
+                  sameWidth: sameWidth,
+                  spacing: num(cpEl, "sameGap", 1134),
+                  widths: widths,
+                  gaps: gaps,
+                  proportional: !sameWidth && widths.length > 0,
+                  separatorType: sepType,
+                  separatorWidthMm: Number.isFinite(sepW) ? sepW : 0.12,
+                  separatorColor: colLine ? attr(colLine, "color", "#000000") : "#000000",
+                });
+              };
+              var activeColDef = null;
+              var secColPr = descByLn(sdoc, "colPr")[0];
+              if (secColPr) activeColDef = parseColPr(secColPr);
               var secDiv = docRef.createElement("div");
               secDiv.className = "hx-section";
               secDiv._pageInfo = Object.assign(
                 {},
                 pageInfo || { w: 59528, h: 84188, ml: 8504, mr: 8504, mt: 5668, mb: 4252 },
               );
+              if (activeColDef) secDiv._colDef = activeColDef;
               var root = sdoc.documentElement;
               var flowState = { prevEnd: null, base: 0 };
               var pageDiv = null;
@@ -2853,7 +4198,7 @@ cfb/cfb.js:
                 flowState.prevEnd = null;
                 flowState.base = 0;
                 return pageDiv;
-              }, function () { return pageDiv; });
+              }, function () { return pageDiv; }, function () { return activeColDef; });
               pager.page();
               try {
                 window.__hxPageTopPx = (pageInfo ? pageInfo.mt : 5668) * U2PX;
@@ -2863,6 +4208,12 @@ cfb/cfb.js:
                   return out.concat(splitObjectPages(p));
                 }, [])
                 .forEach(function (p) {
+                  var inlineCol = descByLn(p, "colPr")[0];
+                  if (inlineCol) {
+                    activeColDef = parseColPr(inlineCol);
+                    secDiv._colDef = activeColDef;
+                    pager.syncColDef();
+                  }
                   var segs = parseSegs(p),
                     hasY = segs.length > 0;
                   const model = window.HWPViewer.DocumentModel;
@@ -2889,7 +4240,7 @@ cfb/cfb.js:
                       flowState.prevEnd = last.y + last.box;
                       pager.mark(last.y);
                     } else flowState.prevEnd = null;
-                    pageDiv.appendChild(el);
+                    pager.cur().appendChild(el);
                   }
                   const anchor = startPage.children[startIndex] || pageDiv.firstElementChild;
                   ["header", "footer"].forEach(function (kind) {
@@ -3059,6 +4410,7 @@ cfb/cfb.js:
           EQ: cid("eqed"),
           HEAD: cid("head"),
           FOOT: cid("foot"),
+          COLD: cid("cold"),
         };
         var BW_MM = [
           0.1, 0.12, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0,
@@ -3584,8 +4936,53 @@ cfb/cfb.js:
                 }
                 if (hps.length)
                   (id === CT.HEAD ? headers : footers).push({ paras: hps, apply: applyTo, owner: para });
+              } else if (id === CT.COLD) {
+                try {
+                  var cbD = BR(r.payload);
+                  cbD.skip(4);
+                  var cAttr = cbD.u16();
+                  var cType = cAttr & 3;
+                  var cCount = (cAttr >> 2) & 0xff;
+                  var cDir = (cAttr >> 10) & 3;
+                  var cSame = !!(cAttr & (1 << 12));
+                  var cSpacing = 1134, cWidths = [], cGaps = [], cProp = false;
+                  var legacySingle = cCount === 1 && r.payload.byteLength === 16;
+                  if (!cSame && cCount > 0 && !legacySingle) {
+                    cbD.u16(); // attr2
+                    for (var ci = 0; ci < cCount && cbD.left() >= 4; ci++) {
+                      cWidths.push(cbD.i16());
+                      cGaps.push(cbD.i16());
+                    }
+                    cProp = true;
+                  } else {
+                    if (cbD.left() >= 2) cSpacing = cbD.i16();
+                    if (cbD.left() >= 2) cbD.u16(); // attr2
+                  }
+                  var sType = cbD.left() >= 1 ? cbD.u8() : 0;
+                  var sWidthIdx = cbD.left() >= 1 ? cbD.u8() : 0;
+                  var sColRaw = cbD.left() >= 4 ? cbD.u32() : 0;
+                  var sepColor = "#" +
+                    (sColRaw & 0xff).toString(16).padStart(2, "0") +
+                    ((sColRaw >> 8) & 0xff).toString(16).padStart(2, "0") +
+                    ((sColRaw >> 16) & 0xff).toString(16).padStart(2, "0");
+                  var colDef = window.HWPViewer.DocumentModel.columnDef({
+                    type: cType,
+                    direction: cDir,
+                    count: cCount,
+                    sameWidth: cSame,
+                    spacing: cSpacing,
+                    widths: cWidths,
+                    gaps: cGaps,
+                    proportional: cProp,
+                    separatorType: STROKE[sType] || "none",
+                    separatorWidthMm: BW_MM[sWidthIdx] || 0.12,
+                    separatorColor: sepColor,
+                  });
+                  para.colDef = colDef;
+                } catch (eCold) {}
+                while (pos < rs.length && rs[pos].level > level) pos++;
               } else {
-                // 미지원(secd/cold/head 등): PAGE_DEF만 회수하고 스킵
+                // 미지원(secd 등): PAGE_DEF만 회수하고 스킵
                 var from = pos;
                 while (pos < rs.length && rs[pos].level > level) pos++;
                 scanPageDef(from, pos);
@@ -3601,9 +4998,11 @@ cfb/cfb.js:
             if (rs[pos].tag === T.PARA_HEADER) paras.push(parseParagraph(rs[pos].level));
             else pos++;
           }
+          var secColDef = paras.find(function (p) { return !!p.colDef; })?.colDef || null;
           return {
             paras: paras,
             pageInfo: pageInfo,
+            colDef: secColDef,
             notes: notes,
             headers: headers,
             footers: footers,
@@ -3800,7 +5199,7 @@ cfb/cfb.js:
             if (pager.shouldBreak(s.y)) {
               flush();
               if (!div.childNodes.length && div.parentNode) div.parentNode.removeChild(div); // seg0 브레이크: 빈 조각 정리
-              var np = pager.page(); // 새 카드
+              var np = pager.column(); // 다음 단 또는 새 카드
               div = mkDiv(); // 같은 문단의 잔여 줄용 새 컨테이너
               div.dataset.y0 = s.y.toFixed(2);
               np.appendChild(div);
@@ -4170,27 +5569,11 @@ cfb/cfb.js:
             return table;
           }
           if (blk.type === "eq") {
-            var eqs = ctx.doc.createElement("span");
-            eqs.className = "hx-eq";
-            eqs.textContent = blk.script || "[수식]";
-            eqs.style.fontFamily = '"Times New Roman", serif';
-            eqs.style.fontStyle = "italic";
-            eqs.style.background = "#f4f6fa";
-            eqs.style.padding = "0 3px";
-            eqs.style.borderRadius = "2px";
-            return eqs;
+            return window.HWPViewer.Equation.render(blk.script, ctx.doc);
           }
           if (blk.type === "textbox") {
             if (blk.eqScript) {
-              var eqs2 = ctx.doc.createElement("span");
-              eqs2.className = "hx-eq";
-              eqs2.textContent = blk.eqScript;
-              eqs2.style.fontFamily = '"Times New Roman", serif';
-              eqs2.style.fontStyle = "italic";
-              eqs2.style.background = "#f4f6fa";
-              eqs2.style.padding = "0 3px";
-              eqs2.style.borderRadius = "2px";
-              return eqs2;
+              return window.HWPViewer.Equation.render(blk.eqScript, ctx.doc);
             }
             var picUrl = blk.picId ? ctx.binUrl(blk.picId) : null;
             if (picUrl) {
@@ -4364,19 +5747,26 @@ cfb/cfb.js:
               flowState.prevEnd = null;
               flowState.base = 0;
             };
+            var activeColDef = sec.colDef || null;
+            if (activeColDef) secDiv._colDef = activeColDef;
             var pager = window.HWPViewer.Layout.createSourcePager(function () {
               openPage();
               return pageDiv;
-            }, function () { return pageDiv; });
+            }, function () { return pageDiv; }, function () { return activeColDef; });
             openPage();
             sec.paras.forEach(function (p) {
+              if (p.colDef) {
+                activeColDef = p.colDef;
+                secDiv._colDef = activeColDef;
+                pager.syncColDef();
+              }
               var hasY = p.segs.length > 0;
               pager.beforeParagraph(p.breaks || {}, hasY ? p.segs[0].y : null);
               const startPage = pageDiv, startIndex = pageDiv.children.length;
               if (canSeg(p)) {
                 renderParaSeg(p, ctx, flowState, pager); // 줄 단위로 카드에 직접 커밋
               } else {
-                if (hasY && pager.shouldBreak(p.segs[0].y)) pager.page();
+                if (hasY && pager.shouldBreak(p.segs[0].y)) pager.column();
                 var el = renderPara(p, ctx);
                 if (hasY) {
                   // 표·개체 문단: 원본 y로 위치 잡고 회계 지속 (이중 계상 방지)
@@ -4389,12 +5779,12 @@ cfb/cfb.js:
                   // Only a single, in-flow table anchor has an unambiguous page-local extent.
                   if (el.dataset.sourceLineHeight && p.segs.length === 1)
                     el.dataset.sourceEnd = String(lastS.y + lastS.h);
-                  pageDiv.appendChild(el);
+                  pager.cur().appendChild(el);
                   flowState.prevEnd = lastS.y + lastS.box;
                   pager.mark(lastS.y);
                 } else {
                   flowState.prevEnd = null;
-                  pageDiv.appendChild(el);
+                  pager.cur().appendChild(el);
                 }
               }
               p._runningAnchor = window.HWPViewer.Layout.contentAnchor(startPage.children[startIndex] || pageDiv.firstElementChild);
@@ -4442,6 +5832,1173 @@ cfb/cfb.js:
         }
 
         window.HWPViewer.Hwp = { render: render };
+      })();
+    </script>
+    <script id="hwpx-writer">
+      /* HWPX (ZIP + XML) serializer and standalone HTML exporter.
+         Package structure and namespaces follow rhwp's serializer/hwpx model. */
+      window.HWPViewer.HwpxWriter = (function () {
+        "use strict";
+        const ENC = new TextEncoder();
+        const U2PX = 96 / 7200;
+        const LANGS = ["HANGUL", "LATIN", "HANJA", "JAPANESE", "OTHER", "SYMBOL", "USER"];
+
+        function xmlEsc(s) {
+          return String(s ?? "")
+            .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&apos;");
+        }
+
+        function rgbToHex(val, fallback) {
+          if (!val) return fallback;
+          const s = String(val).trim();
+          if (/^#[0-9a-f]{6}$/i.test(s)) return s.toUpperCase();
+          if (/^#[0-9a-f]{3}$/i.test(s)) {
+            return ("#" + s[1] + s[1] + s[2] + s[2] + s[3] + s[3]).toUpperCase();
+          }
+          const m = s.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+          if (!m) return fallback;
+          if (m[4] !== undefined && parseFloat(m[4]) === 0) return null;
+          return "#" + [m[1], m[2], m[3]].map(v => Math.max(0, Math.min(255, +v)).toString(16).padStart(2, "0")).join("").toUpperCase();
+        }
+
+        function pxToPt(px) {
+          return Math.max(1, Math.round(px * 0.75 * 10) / 10);
+        }
+
+        function parseFontName(ff) {
+          if (!ff) return "함초롬바탕";
+          const first = String(ff).split(",")[0].trim().replace(/^["']|["']$/g, "");
+          return first || "함초롬바탕";
+        }
+
+        function buildBorderXml(el) {
+          const cs = getComputedStyle(el);
+          const sides = [["left", "Left"], ["right", "Right"], ["top", "Top"], ["bottom", "Bottom"]];
+          const spec = {};
+          for (const [k, cap] of sides) {
+            const st = cs["border" + cap + "Style"];
+            const wPx = parseFloat(cs["border" + cap + "Width"]) || 0;
+            const col = rgbToHex(cs["border" + cap + "Color"], "#000000") || "#000000";
+            if (!st || st === "none" || wPx <= 0.01) spec[k] = { type: "NONE", width: "0.12 mm", color: "#000000" };
+            else {
+              const type = st === "dashed" ? "DASH" : st === "dotted" ? "DOT" : st === "double" ? "DOUBLE_SLIM" : "SOLID";
+              const mm = Math.max(0.1, wPx * 25.4 / 96);
+              const wStr = mm <= 0.14 ? "0.12 mm" : mm <= 0.22 ? "0.2 mm" : mm <= 0.35 ? "0.3 mm" : mm <= 0.55 ? "0.5 mm" : mm <= 0.85 ? "0.7 mm" : "1.0 mm";
+              spec[k] = { type, width: wStr, color: col };
+            }
+          }
+          const bg = rgbToHex(cs.backgroundColor, null);
+          return { spec, bg };
+        }
+
+        function createPools() {
+          const fonts = ["함초롬바탕"];
+          const fontMap = new Map([["함초롬바탕", 0]]);
+          const charProps = [{ fontId: 0, height: 1000, color: "#000000", bg: null, bold: false, italic: false, underline: false, strike: false }];
+          const charMap = new Map([["0|1000|#000000||0|0|0|0", 0]]);
+          const paraProps = [{ align: "JUSTIFY", marginTop: 0, marginBottom: 0 }];
+          const paraMap = new Map([["JUSTIFY|0|0", 0]]);
+          const borderFills = [
+            { id: 1, borders: null, bg: null },
+            { id: 2, borders: { left:{type:"SOLID",width:"0.12 mm",color:"#000000"}, right:{type:"SOLID",width:"0.12 mm",color:"#000000"}, top:{type:"SOLID",width:"0.12 mm",color:"#000000"}, bottom:{type:"SOLID",width:"0.12 mm",color:"#000000"} }, bg: null },
+          ];
+          const bfMap = new Map([["default-none", 1], ["default-solid", 2]]);
+          return {
+            fonts, charProps, paraProps, borderFills,
+            getFont(name) {
+              const clean = parseFontName(name);
+              if (fontMap.has(clean)) return fontMap.get(clean);
+              const id = fonts.length;
+              fonts.push(clean);
+              fontMap.set(clean, id);
+              return id;
+            },
+            getChar(st) {
+              const fontId = this.getFont(st.font);
+              const height = Math.max(100, Math.min(20000, Math.round((st.sizePt || 10) * 100)));
+              const color = st.color || "#000000";
+              const bg = st.bg || "";
+              const key = [fontId, height, color, bg, st.bold ? 1 : 0, st.italic ? 1 : 0, st.underline ? 1 : 0, st.strike ? 1 : 0].join("|");
+              if (charMap.has(key)) return charMap.get(key);
+              const id = charProps.length;
+              charProps.push({ fontId, height, color, bg: bg || null, bold: !!st.bold, italic: !!st.italic, underline: !!st.underline, strike: !!st.strike });
+              charMap.set(key, id);
+              return id;
+            },
+            getPara(align, marginTop = 0, marginBottom = 0) {
+              const a = ({ left:"LEFT", right:"RIGHT", center:"CENTER", justify:"JUSTIFY", start:"LEFT", end:"RIGHT" })[String(align || "justify").toLowerCase()] || "JUSTIFY";
+              const mt = Math.max(0, Math.round(marginTop));
+              const mb = Math.max(0, Math.round(marginBottom));
+              const key = a + "|" + mt + "|" + mb;
+              if (paraMap.has(key)) return paraMap.get(key);
+              const id = paraProps.length;
+              paraProps.push({ align: a, marginTop: mt, marginBottom: mb });
+              paraMap.set(key, id);
+              return id;
+            },
+            getBorderFill(spec, bg) {
+              const key = JSON.stringify({ spec, bg: bg || "" });
+              if (bfMap.has(key)) return bfMap.get(key);
+              const id = borderFills.length + 1;
+              borderFills.push({ id, borders: spec, bg: bg || null });
+              bfMap.set(key, id);
+              return id;
+            },
+          };
+        }
+
+        function readStyle(node, fallback) {
+          if (!node || node.nodeType !== 1) return fallback;
+          const cs = getComputedStyle(node);
+          const tag = node.tagName;
+          const fw = cs.fontWeight;
+          const bold = fw === "bold" || fw === "bolder" || (parseInt(fw, 10) >= 600) || tag === "B" || tag === "STRONG";
+          const italic = cs.fontStyle === "italic" || cs.fontStyle === "oblique" || tag === "I" || tag === "EM";
+          const td = (cs.textDecorationLine || cs.textDecoration || "");
+          const underline = td.includes("underline") || tag === "U";
+          const strike = td.includes("line-through") || tag === "S" || tag === "STRIKE" || tag === "DEL";
+          const sizePx = parseFloat(cs.fontSize);
+          const sizePt = Number.isFinite(sizePx) && sizePx > 0 ? pxToPt(sizePx) : (fallback.sizePt || 10);
+          const color = rgbToHex(cs.color, fallback.color || "#000000") || "#000000";
+          const bgRaw = tag === "MARK" || (node.style && node.style.backgroundColor) ? rgbToHex(cs.backgroundColor, null) : fallback.bg;
+          const font = (node.style && node.style.fontFamily) ? parseFontName(node.style.fontFamily) : (parseFontName(cs.fontFamily) || fallback.font);
+          return { font, sizePt, color, bg: bgRaw === "#FFFFFF" ? null : bgRaw, bold, italic, underline, strike };
+        }
+
+        function collectInlineRuns(el, pools, baseStyle, eqCounter, outRuns) {
+          const walk = (node, st) => {
+            if (node.nodeType === 3) {
+              const txt = node.nodeValue;
+              if (!txt) return;
+              const charId = pools.getChar(st);
+              outRuns.push({ type: "text", charId, text: txt });
+              return;
+            }
+            if (node.nodeType !== 1) return;
+            if (node.matches(".hx-runhead,.hx-runfoot,.hx-headersrc,.hx-footersrc")) return;
+            if (node.tagName === "BR") {
+              outRuns.push({ type: "br", charId: pools.getChar(st) });
+              return;
+            }
+            if (node.classList.contains("hx-eq")) {
+              const script = node.dataset.eqScript || node.textContent.trim();
+              outRuns.push({ type: "eq", charId: pools.getChar(st), id: ++eqCounter.n, script });
+              return;
+            }
+            if (node.tagName === "IMG") {
+              outRuns.push({ type: "text", charId: pools.getChar(st), text: node.alt ? "[" + node.alt + "]" : "[이미지]" });
+              return;
+            }
+            const nextSt = readStyle(node, st);
+            for (const child of node.childNodes) walk(child, nextSt);
+          };
+          walk(el, baseStyle);
+        }
+
+        function serializeRunsXml(runs, pools) {
+          if (!runs.length) return '<hp:run charPrIDRef="0"><hp:t/></hp:run>';
+          const parts = [];
+          let curChar = null, buf = "";
+          const flush = () => {
+            if (curChar !== null && buf.length) {
+              parts.push('<hp:run charPrIDRef="' + curChar + '"><hp:t>' + xmlEsc(buf) + "</hp:t></hp:run>");
+            }
+            buf = ""; curChar = null;
+          };
+          for (const r of runs) {
+            if (r.type === "text") {
+              if (curChar !== null && curChar !== r.charId) flush();
+              curChar = r.charId;
+              buf += r.text;
+            } else if (r.type === "br") {
+              if (curChar !== r.charId) { flush(); curChar = r.charId; }
+              parts.push('<hp:run charPrIDRef="' + r.charId + '"><hp:t><hp:lineBreak/></hp:t></hp:run>');
+              curChar = null;
+            } else if (r.type === "eq") {
+              flush();
+              parts.push(
+                '<hp:run charPrIDRef="' + r.charId + '">' +
+                '<hp:equation id="' + r.id + '" zOrder="0" numberingType="EQUATION" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" version="Equation Version 60" baseLine="85" textColor="#000000" baseUnit="1000" lineMode="CHAR" font="HancomEQN">' +
+                '<hp:sz width="3000" widthRelTo="ABSOLUTE" height="1200" heightRelTo="ABSOLUTE" protect="0"/>' +
+                '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>' +
+                '<hp:outMargin left="56" right="56" top="0" bottom="0"/>' +
+                '<hp:script>' + xmlEsc(r.script) + "</hp:script>" +
+                "</hp:equation></hp:run>"
+              );
+            }
+          }
+          flush();
+          return parts.join("") || '<hp:run charPrIDRef="0"><hp:t/></hp:run>';
+        }
+
+        function serializeTableXml(tbl, pools, eqCounter, tblCounter) {
+          const rows = Array.from(tbl.rows);
+          if (!rows.length) return "";
+          const occupied = new Set();
+          let maxCols = 0;
+          const rowData = rows.map((tr, rIdx) => {
+            let cIdx = 0;
+            const cells = [];
+            for (const td of tr.cells) {
+              while (occupied.has(rIdx + ":" + cIdx)) cIdx++;
+              const rs = Math.max(1, td.rowSpan || 1);
+              const cs = Math.max(1, td.colSpan || 1);
+              for (let dr = 0; dr < rs; dr++) {
+                for (let dc = 0; dc < cs; dc++) occupied.add((rIdx + dr) + ":" + (cIdx + dc));
+              }
+              const rect = td.getBoundingClientRect();
+              const wUnit = Math.max(600, Math.round((rect.width || td.offsetWidth || 100) / U2PX));
+              const hUnit = Math.max(600, Math.round((rect.height || td.offsetHeight || 28) / U2PX));
+              const { spec, bg } = buildBorderXml(td);
+              const bfId = pools.getBorderFill(spec, bg);
+              const subParas = serializeContainerParas(td, pools, eqCounter, tblCounter, false);
+              cells.push({ rIdx, cIdx, rs, cs, wUnit, hUnit, bfId, subParas });
+              cIdx += cs;
+              maxCols = Math.max(maxCols, cIdx);
+            }
+            return cells;
+          });
+          const tblRect = tbl.getBoundingClientRect();
+          const tw = Math.max(1000, Math.round((tblRect.width || tbl.offsetWidth || 400) / U2PX));
+          const th = Math.max(600, Math.round((tblRect.height || tbl.offsetHeight || 100) / U2PX));
+          const pbAttr = tbl.dataset.split === "0" ? "NONE" : tbl.dataset.split === "2" ? "TABLE" : "CELL";
+          const repHdr = tbl.dataset.rephdr === "1" ? "1" : "0";
+          let xml = '<hp:tbl id="' + (++tblCounter.n) + '" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="' + pbAttr + '" repeatHeader="' + repHdr + '" rowCnt="' + rows.length + '" colCnt="' + Math.max(1, maxCols) + '" cellSpacing="0" borderFillIDRef="2" noAdjust="0">' +
+            '<hp:sz width="' + tw + '" widthRelTo="ABSOLUTE" height="' + th + '" heightRelTo="ABSOLUTE" protect="0"/>' +
+            '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>' +
+            '<hp:outMargin left="0" right="0" top="141" bottom="141"/>' +
+            '<hp:inMargin left="510" right="510" top="141" bottom="141"/>';
+          for (const cells of rowData) {
+            xml += "<hp:tr>";
+            for (const c of cells) {
+              xml += '<hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="' + c.bfId + '">' +
+                '<hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">' +
+                c.subParas.join("") +
+                "</hp:subList>" +
+                '<hp:cellAddr colAddr="' + c.cIdx + '" rowAddr="' + c.rIdx + '"/>' +
+                '<hp:cellSpan colSpan="' + c.cs + '" rowSpan="' + c.rs + '"/>' +
+                '<hp:cellSz width="' + c.wUnit + '" height="' + c.hUnit + '"/>' +
+                '<hp:cellMargin left="510" right="510" top="141" bottom="141"/>' +
+                "</hp:tc>";
+            }
+            xml += "</hp:tr>";
+          }
+          xml += "</hp:tbl>";
+          return xml;
+        }
+
+        function serializeContainerParas(container, pools, eqCounter, tblCounter, isTop) {
+          const out = [];
+          const baseDefault = { font: "함초롬바탕", sizePt: 10, color: "#000000", bg: null, bold: false, italic: false, underline: false, strike: false };
+          let pendingBreak = false;
+
+          const pushPara = (runs, align, mt, mb, extraRunPrefix) => {
+            const pId = pools.getPara(align, mt, mb);
+            const pb = pendingBreak && isTop ? "1" : "0";
+            pendingBreak = false;
+            out.push(
+              '<hp:p id="' + (100000 + out.length) + '" paraPrIDRef="' + pId + '" styleIDRef="0" pageBreak="' + pb + '" columnBreak="0" merged="0">' +
+              (extraRunPrefix || "") +
+              serializeRunsXml(runs, pools) +
+              "</hp:p>"
+            );
+          };
+
+          const handleElement = (node) => {
+            if (node.nodeType === 3) {
+              const t = node.nodeValue;
+              if (t && t.trim()) pushPara([{ type: "text", charId: pools.getChar(baseDefault), text: t }], "justify", 0, 0);
+              return;
+            }
+            if (node.nodeType !== 1) return;
+            if (node.matches(".hx-runhead,.hx-runfoot,.hx-headersrc,.hx-footersrc,.hx-notes")) return;
+            if (node.classList.contains("hx-edit-pagebreak")) { pendingBreak = true; return; }
+            if (node.classList.contains("hx-cols")) {
+              const cols = Array.from(node.children).filter(c => c.classList.contains("hx-col"));
+              cols.forEach((col, ci) => {
+                const colParas = serializeContainerParas(col, pools, eqCounter, tblCounter, false);
+                if (ci > 0 && colParas.length) {
+                  colParas[0] = colParas[0].replace('columnBreak="0"', 'columnBreak="1"');
+                }
+                colParas.forEach(p => out.push(p));
+              });
+              return;
+            }
+            if (node.tagName === "TABLE") {
+              const tblXml = serializeTableXml(node, pools, eqCounter, tblCounter);
+              if (tblXml) pushPara([], "left", 0, 0, '<hp:run charPrIDRef="0">' + tblXml + "</hp:run>");
+              return;
+            }
+            if (node.tagName === "UL" || node.tagName === "OL") {
+              const items = Array.from(node.children).filter(c => c.tagName === "LI");
+              items.forEach((li, idx) => {
+                const prefix = node.tagName === "OL" ? (idx + 1) + ". " : "• ";
+                const runs = [{ type: "text", charId: pools.getChar(readStyle(li, baseDefault)), text: prefix }];
+                collectInlineRuns(li, pools, readStyle(li, baseDefault), eqCounter, runs);
+                pushPara(runs, "left", 0, 200);
+              });
+              return;
+            }
+            if (node.querySelector("table")) {
+              let pendingRuns = [];
+              const flushRuns = () => {
+                if (!pendingRuns.length) return;
+                const cs = getComputedStyle(node);
+                pushPara(pendingRuns, cs.textAlign, 0, 0);
+                pendingRuns = [];
+              };
+              const baseSt = readStyle(node, baseDefault);
+              for (const child of node.childNodes) {
+                if (child.nodeType === 1 && (child.tagName === "TABLE" || child.querySelector?.("table"))) {
+                  flushRuns();
+                  handleElement(child);
+                } else if (child.nodeType === 1 && child.classList.contains("hx-edit-pagebreak")) {
+                  flushRuns();
+                  pendingBreak = true;
+                } else {
+                  collectInlineRuns(child, pools, baseSt, eqCounter, pendingRuns);
+                }
+              }
+              flushRuns();
+              return;
+            }
+            if (node.classList.contains("hx-seg")) {
+              const lines = Array.from(node.children);
+              const firstLine = lines[0];
+              const align = firstLine ? getComputedStyle(firstLine).textAlign : getComputedStyle(node).textAlign;
+              const runs = [];
+              lines.forEach((ln, li) => {
+                if (li > 0) runs.push({ type: "br", charId: pools.getChar(baseDefault) });
+                collectInlineRuns(ln, pools, readStyle(ln, baseDefault), eqCounter, runs);
+              });
+              pushPara(runs, align, 0, 0);
+              return;
+            }
+            const cs = getComputedStyle(node);
+            const st = readStyle(node, baseDefault);
+            const mt = (parseFloat(cs.marginTop) || 0) / U2PX;
+            const mb = (parseFloat(cs.marginBottom) || 0) / U2PX;
+            const runs = [];
+            collectInlineRuns(node, pools, st, eqCounter, runs);
+            pushPara(runs, cs.textAlign, mt, mb);
+          };
+
+          for (const child of container.childNodes) handleElement(child);
+          if (!out.length) {
+            out.push('<hp:p id="100000" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:t/></hp:run></hp:p>');
+          }
+          return out;
+        }
+
+        function buildHeaderXml(pools) {
+          const fontfaces = LANGS.map(lang =>
+            '<hh:fontface lang="' + lang + '" fontCnt="' + pools.fonts.length + '">' +
+            pools.fonts.map((name, i) => '<hh:font id="' + i + '" face="' + xmlEsc(name) + '" type="TTF" isEmbedded="0"/>').join("") +
+            "</hh:fontface>"
+          ).join("");
+          const borderFills = pools.borderFills.map(bf => {
+            const b = bf.borders || {
+              left: { type: "NONE", width: "0.12 mm", color: "#000000" },
+              right: { type: "NONE", width: "0.12 mm", color: "#000000" },
+              top: { type: "NONE", width: "0.12 mm", color: "#000000" },
+              bottom: { type: "NONE", width: "0.12 mm", color: "#000000" },
+            };
+            const fill = bf.bg
+              ? '<hc:fillBrush><hc:winBrush faceColor="' + xmlEsc(bf.bg) + '" hatchColor="#999999" alpha="0"/></hc:fillBrush>'
+              : "";
+            return '<hh:borderFill id="' + bf.id + '" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">' +
+              '<hh:slash type="NONE" Crooked="0" isCounter="0"/>' +
+              '<hh:backSlash type="NONE" Crooked="0" isCounter="0"/>' +
+              '<hh:leftBorder type="' + b.left.type + '" width="' + b.left.width + '" color="' + b.left.color + '"/>' +
+              '<hh:rightBorder type="' + b.right.type + '" width="' + b.right.width + '" color="' + b.right.color + '"/>' +
+              '<hh:topBorder type="' + b.top.type + '" width="' + b.top.width + '" color="' + b.top.color + '"/>' +
+              '<hh:bottomBorder type="' + b.bottom.type + '" width="' + b.bottom.width + '" color="' + b.bottom.color + '"/>' +
+              '<hh:diagonal type="SOLID" width="0.1 mm" color="#000000"/>' +
+              fill +
+              "</hh:borderFill>";
+          }).join("");
+          const charPrs = pools.charProps.map((cp, i) => {
+            const ref = 'hangul="' + cp.fontId + '" latin="' + cp.fontId + '" hanja="' + cp.fontId + '" japanese="' + cp.fontId + '" other="' + cp.fontId + '" symbol="' + cp.fontId + '" user="' + cp.fontId + '"';
+            return '<hh:charPr id="' + i + '" height="' + cp.height + '" textColor="' + xmlEsc(cp.color) + '" shadeColor="' + (cp.bg ? xmlEsc(cp.bg) : "none") + '" useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="1">' +
+              "<hh:fontRef " + ref + "/>" +
+              '<hh:ratio hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>' +
+              '<hh:spacing hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>' +
+              '<hh:relSz hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>' +
+              '<hh:offset hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>' +
+              (cp.bold ? "<hh:bold/>" : "") +
+              (cp.italic ? "<hh:italic/>" : "") +
+              '<hh:underline type="' + (cp.underline ? "BOTTOM" : "NONE") + '" shape="SOLID" color="' + xmlEsc(cp.color) + '"/>' +
+              '<hh:strikeout shape="' + (cp.strike ? "CONTINUOUS" : "NONE") + '" color="' + xmlEsc(cp.color) + '"/>' +
+              "</hh:charPr>";
+          }).join("");
+          const paraPrs = pools.paraProps.map((pp, i) =>
+            '<hh:paraPr id="' + i + '" tabPrIDRef="0" condense="0" fontLineHeight="0" snapToGrid="0" suppressLineNumbers="0" checked="0">' +
+            '<hh:align horizontal="' + pp.align + '" vertical="BASELINE"/>' +
+            '<hh:heading type="NONE" idRef="0" level="0"/>' +
+            '<hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="KEEP_WORD" widowOrphan="0" keepWithNext="0" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/>' +
+            '<hh:margin><hc:intent value="0" unit="HWPUNIT"/><hc:left value="0" unit="HWPUNIT"/><hc:right value="0" unit="HWPUNIT"/>' +
+            '<hc:prev value="' + pp.marginTop + '" unit="HWPUNIT"/><hc:next value="' + pp.marginBottom + '" unit="HWPUNIT"/></hh:margin>' +
+            '<hh:lineSpacing type="PERCENT" value="160" unit="HWPUNIT"/>' +
+            '<hh:border borderFillIDRef="1" offsetLeft="0" offsetRight="0" offsetTop="0" offsetBottom="0" connect="0" ignoreMargin="0"/>' +
+            "</hh:paraPr>"
+          ).join("");
+          return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            '<hh:head xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hp10="http://www.hancom.co.kr/hwpml/2016/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hc="http://www.hancom.co.kr/hwpml/2011/core" xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head" xmlns:hhs="http://www.hancom.co.kr/hwpml/2011/history" xmlns:hm="http://www.hancom.co.kr/hwpml/2011/master-page" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf" version="1.4" secCnt="1">' +
+            '<hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/>' +
+            '<hh:refList>' +
+            '<hh:fontfaces itemCnt="' + LANGS.length + '">' + fontfaces + "</hh:fontfaces>" +
+            '<hh:borderFills itemCnt="' + pools.borderFills.length + '">' + borderFills + "</hh:borderFills>" +
+            '<hh:charProperties itemCnt="' + pools.charProps.length + '">' + charPrs + "</hh:charProperties>" +
+            '<hh:tabProperties itemCnt="1"><hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/></hh:tabProperties>' +
+            '<hh:paraProperties itemCnt="' + pools.paraProps.length + '">' + paraPrs + "</hh:paraProperties>" +
+            '<hh:styles itemCnt="1"><hh:style id="0" type="PARA" name="바탕글" engName="Normal" paraPrIDRef="0" charPrIDRef="0" nextStyleIDRef="0" langID="1042" lockForm="0"/></hh:styles>' +
+            "</hh:refList>" +
+            "</hh:head>";
+        }
+
+        function buildHwpx(root, pageInfo, colDef) {
+          const pi = pageInfo || { w: 59528, h: 84188, ml: 8504, mr: 8504, mt: 5668, mb: 4252, headerHeight: 0, footerHeight: 0, gutter: 0, landscape: false };
+          const pools = createPools();
+          const eqCounter = { n: 0 }, tblCounter = { n: 0 };
+          const cards = Array.from(root.querySelectorAll(".hx-pagecard"));
+          const allParas = [];
+          const detectedCols = root.querySelector(".hx-cols");
+          const colCount = colDef?.count || (detectedCols ? Number(detectedCols.dataset.colCount) || 1 : 1);
+          const colGap = colDef?.spacing || 1134;
+
+          cards.forEach((card, cardIdx) => {
+            const paras = serializeContainerParas(card, pools, eqCounter, tblCounter, true);
+            if (cardIdx > 0 && paras.length) {
+              paras[0] = paras[0].replace('pageBreak="0"', 'pageBreak="1"');
+            }
+            paras.forEach(p => allParas.push(p));
+          });
+          if (!allParas.length) {
+            allParas.push('<hp:p id="100000" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:t/></hp:run></hp:p>');
+          }
+          const landscapeAttr = pi.landscape ? "NARROWLY" : "WIDELY";
+          const secPr = '<hp:run charPrIDRef="0">' +
+            '<hp:secPr textDirection="HORIZONTAL" spaceColumns="' + colGap + '" tabStop="8000" outlineShapeIDRef="0" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0">' +
+            '<hp:pagePr landscape="' + landscapeAttr + '" width="' + Math.round(pi.landscape ? pi.h : pi.w) + '" height="' + Math.round(pi.landscape ? pi.w : pi.h) + '" gutterType="LEFT_ONLY">' +
+            '<hp:margin header="' + Math.round(pi.headerHeight || 0) + '" footer="' + Math.round(pi.footerHeight || 0) + '" gutter="' + Math.round(pi.gutter || 0) + '" left="' + Math.round(pi.ml) + '" right="' + Math.round(pi.mr) + '" top="' + Math.round(pi.mt) + '" bottom="' + Math.round(pi.mb) + '"/>' +
+            "</hp:pagePr></hp:secPr>" +
+            '<hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="' + colCount + '" sameSz="1" sameGap="' + colGap + '"/></hp:ctrl>' +
+            "</hp:run>";
+          allParas[0] = allParas[0].replace(/(<hp:p\b[^>]*>)/, "$1" + secPr);
+
+          const sectionXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            '<hs:sec xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hp10="http://www.hancom.co.kr/hwpml/2016/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hc="http://www.hancom.co.kr/hwpml/2011/core" xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head" xmlns:hhs="http://www.hancom.co.kr/hwpml/2011/history" xmlns:hm="http://www.hancom.co.kr/hwpml/2011/master-page" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf">' +
+            allParas.join("") + "</hs:sec>";
+          const headerXml = buildHeaderXml(pools);
+          const versionXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="0" buildNumber="1" os="1" xmlVersion="1.4" application="Hancom Office Hangul" appVersion="11.0.0"/>';
+          const containerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><ocf:container xmlns:ocf="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf"><ocf:rootfiles><ocf:rootfile full-path="Contents/content.hpf" media-type="application/hwpml-package+xml"/></ocf:rootfiles></ocf:container>';
+          const manifestXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><odf:manifest xmlns:odf="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"/>';
+          const contentHpf = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            '<opf:package xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hp10="http://www.hancom.co.kr/hwpml/2016/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hc="http://www.hancom.co.kr/hwpml/2011/core" xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head" xmlns:hhs="http://www.hancom.co.kr/hwpml/2011/history" xmlns:hm="http://www.hancom.co.kr/hwpml/2011/master-page" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:opf="http://www.idpf.org/2007/opf/" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf" version="" unique-identifier="" id="">' +
+            '<opf:metadata><opf:title>' + xmlEsc(document.title || "document") + '</opf:title><opf:language>ko</opf:language></opf:metadata>' +
+            '<opf:manifest>' +
+            '<opf:item id="header" href="Contents/header.xml" media-type="application/xml"/>' +
+            '<opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/>' +
+            "</opf:manifest>" +
+            '<opf:spine><opf:itemref idref="header" linear="yes"/><opf:itemref idref="section0" linear="yes"/></opf:spine>' +
+            "</opf:package>";
+          const prvText = window.HWPViewer.extractText ? window.HWPViewer.extractText(root) : (root.textContent || "");
+
+          const CRC_TBL = (() => {
+            const t = new Uint32Array(256);
+            for (let i = 0; i < 256; i++) {
+              let c = i;
+              for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+              t[i] = c >>> 0;
+            }
+            return t;
+          })();
+          function crc32(data) {
+            let c = 0xffffffff;
+            for (let i = 0; i < data.length; i++) c = CRC_TBL[(c ^ data[i]) & 0xff] ^ (c >>> 8);
+            return (c ^ 0xffffffff) >>> 0;
+          }
+          function buildZip(files) {
+            const locals = [], centrals = [];
+            let offset = 0;
+            for (const [name, data] of files) {
+              const nameBytes = ENC.encode(name);
+              const crc = crc32(data);
+              const lh = new Uint8Array(30 + nameBytes.length);
+              const lv = new DataView(lh.buffer);
+              lv.setUint32(0, 0x04034b50, true);
+              lv.setUint16(4, 20, true);
+              lv.setUint16(6, 0x0800, true); // UTF-8 filename
+              lv.setUint16(8, 0, true);      // STORE (mimetype must be uncompressed; universal compatibility)
+              lv.setUint16(10, 0, true);
+              lv.setUint16(12, 0x5421, true);
+              lv.setUint32(14, crc, true);
+              lv.setUint32(18, data.length, true);
+              lv.setUint32(22, data.length, true);
+              lv.setUint16(26, nameBytes.length, true);
+              lh.set(nameBytes, 30);
+              locals.push(lh, data);
+
+              const ch = new Uint8Array(46 + nameBytes.length);
+              const cv = new DataView(ch.buffer);
+              cv.setUint32(0, 0x02014b50, true);
+              cv.setUint16(4, 20, true);
+              cv.setUint16(6, 20, true);
+              cv.setUint16(8, 0x0800, true);
+              cv.setUint16(10, 0, true);
+              cv.setUint16(12, 0, true);
+              cv.setUint16(14, 0x5421, true);
+              cv.setUint32(16, crc, true);
+              cv.setUint32(20, data.length, true);
+              cv.setUint32(24, data.length, true);
+              cv.setUint16(28, nameBytes.length, true);
+              cv.setUint32(42, offset, true);
+              ch.set(nameBytes, 46);
+              centrals.push(ch);
+              offset += lh.length + data.length;
+            }
+            const cdSize = centrals.reduce((s, a) => s + a.length, 0);
+            const eocd = new Uint8Array(22);
+            const ev = new DataView(eocd.buffer);
+            ev.setUint32(0, 0x06054b50, true);
+            ev.setUint16(8, files.length, true);
+            ev.setUint16(10, files.length, true);
+            ev.setUint32(12, cdSize, true);
+            ev.setUint32(16, offset, true);
+            const total = offset + cdSize + eocd.length;
+            const out = new Uint8Array(total);
+            let pos = 0;
+            for (const part of locals) { out.set(part, pos); pos += part.length; }
+            for (const part of centrals) { out.set(part, pos); pos += part.length; }
+            out.set(eocd, pos);
+            return out;
+          }
+
+          return buildZip([
+            ["mimetype", ENC.encode("application/hwp+zip")],
+            ["version.xml", ENC.encode(versionXml)],
+            ["META-INF/container.xml", ENC.encode(containerXml)],
+            ["META-INF/manifest.xml", ENC.encode(manifestXml)],
+            ["Contents/content.hpf", ENC.encode(contentHpf)],
+            ["Contents/header.xml", ENC.encode(headerXml)],
+            ["Contents/section0.xml", ENC.encode(sectionXml)],
+            ["Preview/PrvText.txt", ENC.encode(prvText)],
+          ]);
+        }
+
+        function exportHtml(root, title) {
+          const clone = root.cloneNode(true);
+          clone.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
+          const styles = Array.from(document.querySelectorAll("style")).map(s => s.textContent).join("\n");
+          const safeTitle = xmlEsc(title || document.title || "document");
+          return "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>" +
+            safeTitle + "</title>\n<style>\n" +
+            "body{margin:0;padding:24px;background:#eef1f5;font-family:'Malgun Gothic','맑은 고딕',sans-serif;}\n" +
+            styles + "\n@media print{body{background:#fff;padding:0;}.hx-pagecard{box-shadow:none!important;margin:0!important;break-after:page;}.hx-pagecard:last-child{break-after:auto;}}\n" +
+            "</style>\n</head>\n<body>\n<div class=\"hx-page\">" + clone.innerHTML + "</div>\n</body>\n</html>";
+        }
+
+        return Object.freeze({ buildHwpx, exportHtml });
+      })();
+    </script>
+    <script id="document-editor">
+      /* Rich in-page document editor with formatting, undo/redo, table tools,
+         equation modal, and live multi-column switching. */
+      window.HWPViewer.Editor = (function () {
+        "use strict";
+        const $ = id => document.getElementById(id);
+        let editing = false;
+        let dirty = false;
+        let history = [];
+        let historyIdx = -1;
+        let historyTimer = null;
+        let savedRange = null;
+        let editingEqEl = null;
+        let activeCell = null;
+        let pageEl = null;
+        let onChangeCb = null;
+        const MAX_HISTORY = 50;
+
+        function setPageRoot(el) { pageEl = el; }
+        function isEditing() { return editing; }
+        function isDirty() { return dirty; }
+
+        function updateBadge() {
+          const b = $("editBadge");
+          if (!b) return;
+          if (!editing && !dirty) {
+            b.style.display = "none";
+            return;
+          }
+          b.style.display = "inline-block";
+          b.textContent = editing ? (dirty ? "편집 중 · 수정됨" : "편집 중") : "수정됨";
+          b.classList.toggle("dirty", dirty);
+        }
+
+        function updateHistoryButtons() {
+          $("edUndo").disabled = historyIdx <= 0;
+          $("edRedo").disabled = historyIdx < 0 || historyIdx >= history.length - 1;
+        }
+
+        function pushSnapshot(immediate) {
+          if (!pageEl) return;
+          const commit = () => {
+            const snap = pageEl.innerHTML;
+            if (historyIdx >= 0 && history[historyIdx] === snap) return;
+            history = history.slice(0, historyIdx + 1);
+            history.push(snap);
+            if (history.length > MAX_HISTORY) history.shift();
+            else historyIdx++;
+            updateHistoryButtons();
+          };
+          clearTimeout(historyTimer);
+          if (immediate) commit();
+          else historyTimer = setTimeout(commit, 320);
+        }
+
+        function markDirty() {
+          dirty = true;
+          updateBadge();
+          pushSnapshot(false);
+          if (onChangeCb) onChangeCb();
+        }
+
+        function restoreSnapshot(snap) {
+          if (!pageEl || snap === undefined) return;
+          pageEl.innerHTML = snap;
+          pageEl.querySelectorAll(".hx-pagecard").forEach(c => {
+            c.setAttribute("contenteditable", editing ? "true" : "false");
+            c.setAttribute("spellcheck", "false");
+          });
+          pageEl.querySelectorAll(".hx-runhead,.hx-runfoot").forEach(r => r.setAttribute("contenteditable", "false"));
+          dirty = true;
+          updateBadge();
+          updateHistoryButtons();
+        }
+
+        function undo() {
+          if (!editing || historyIdx <= 0) return;
+          clearTimeout(historyTimer);
+          historyIdx--;
+          restoreSnapshot(history[historyIdx]);
+        }
+
+        function redo() {
+          if (!editing || historyIdx >= history.length - 1) return;
+          clearTimeout(historyTimer);
+          historyIdx++;
+          restoreSnapshot(history[historyIdx]);
+        }
+
+        // Convert fixed-coordinate source pages into clean flow paragraphs when entering
+        // edit mode so typing never overlaps subsequent lines.
+        function normalizeForEditing() {
+          if (!pageEl) return;
+          pageEl.querySelectorAll(".hx-pagecard").forEach(card => {
+            delete card.dataset.sourcePage;
+            card.querySelectorAll("[data-line-y], .hx-seg, .hx-p").forEach(el => {
+              if (el.style.position === "absolute") {
+                el.style.position = "";
+                el.style.top = "";
+                el.style.left = "";
+                el.style.right = "";
+                el.style.height = "";
+              }
+            });
+            card.querySelectorAll(".hx-seg > div").forEach(line => {
+              if (line.style.height) {
+                line.style.minHeight = line.style.height;
+                line.style.height = "auto";
+              }
+            });
+            card.querySelectorAll(".hx-runhead,.hx-runfoot").forEach(r => r.setAttribute("contenteditable", "false"));
+            card.setAttribute("contenteditable", "true");
+            card.setAttribute("spellcheck", "false");
+          });
+        }
+
+        function enter() {
+          if (!pageEl || !pageEl.querySelector(".hx-pagecard")) return;
+          editing = true;
+          document.body.classList.add("hx-editing");
+          normalizeForEditing();
+          $("editorToolbar").hidden = false;
+          $("btnEdit").textContent = "보기 모드";
+          $("btnEdit").classList.add("primary");
+          const colBox = pageEl.querySelector(".hx-cols");
+          $("edCols").value = colBox ? (colBox.dataset.colCount || "1") : "1";
+          if (historyIdx < 0) pushSnapshot(true);
+          updateHistoryButtons();
+          updateBadge();
+          $("appStatus").textContent = "편집 모드입니다. 본문·표 셀을 클릭해 수정하고 HWPX/HTML로 저장하세요.";
+        }
+
+        function exit() {
+          editing = false;
+          document.body.classList.remove("hx-editing");
+          $("editorToolbar").hidden = true;
+          $("edTableTools").hidden = true;
+          $("btnEdit").textContent = "편집";
+          $("btnEdit").classList.remove("primary");
+          if (pageEl) {
+            pageEl.querySelectorAll(".hx-pagecard").forEach(c => c.removeAttribute("contenteditable"));
+            const cards = Array.from(pageEl.querySelectorAll(".hx-pagecard"));
+            cards.forEach((c, i) => { c.dataset.pg = (i + 1) + " / " + cards.length; });
+          }
+          updateBadge();
+          if (window.HWPViewer.Reader) window.HWPViewer.Reader.ready();
+        }
+
+        function toggle() {
+          if (editing) exit(); else enter();
+        }
+
+        function resetState() {
+          clearTimeout(historyTimer);
+          editing = false;
+          dirty = false;
+          history = [];
+          historyIdx = -1;
+          savedRange = null;
+          editingEqEl = null;
+          activeCell = null;
+          document.body.classList.remove("hx-editing");
+          $("editorToolbar").hidden = true;
+          $("edTableTools").hidden = true;
+          $("btnEdit").textContent = "편집";
+          $("btnEdit").classList.remove("primary");
+          updateBadge();
+          updateHistoryButtons();
+        }
+
+        function saveSelection() {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount && pageEl && pageEl.contains(sel.anchorNode)) {
+            savedRange = sel.getRangeAt(0).cloneRange();
+          }
+        }
+
+        function restoreSelection() {
+          if (!savedRange) return false;
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(savedRange);
+          return true;
+        }
+
+        function exec(cmd, value) {
+          if (!editing) return;
+          document.execCommand("styleWithCSS", false, true);
+          document.execCommand(cmd, false, value === undefined ? null : value);
+          markDirty();
+          syncToolbar();
+        }
+
+        function applyFontSizePt(pt) {
+          if (!editing || !pt) return;
+          const sel = window.getSelection();
+          if (!sel || !sel.rangeCount || !pageEl.contains(sel.anchorNode)) return;
+          if (sel.isCollapsed) {
+            const p = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+            if (p && p !== pageEl && !p.classList.contains("hx-pagecard")) {
+              p.style.fontSize = pt + "pt";
+            }
+          } else {
+            document.execCommand("fontSize", false, "7");
+            pageEl.querySelectorAll('font[size="7"]').forEach(f => {
+              const span = document.createElement("span");
+              span.style.fontSize = pt + "pt";
+              while (f.firstChild) span.appendChild(f.firstChild);
+              f.replaceWith(span);
+            });
+          }
+          markDirty();
+        }
+
+        function syncToolbar() {
+          if (!editing) return;
+          const sel = window.getSelection();
+          const node = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
+          activeCell = node && pageEl && pageEl.contains(node) ? node.closest("td,th") : null;
+          $("edTableTools").hidden = !activeCell;
+          try {
+            $("edBold").classList.toggle("active", document.queryCommandState("bold"));
+            $("edItalic").classList.toggle("active", document.queryCommandState("italic"));
+            $("edUnderline").classList.toggle("active", document.queryCommandState("underline"));
+            $("edStrike").classList.toggle("active", document.queryCommandState("strikeThrough"));
+          } catch (e) {}
+        }
+
+        function getInsertionPoint() {
+          restoreSelection();
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount && pageEl.contains(sel.anchorNode)) return sel.getRangeAt(0);
+          const card = pageEl.querySelector(".hx-pagecard");
+          if (!card) return null;
+          const r = document.createRange();
+          r.selectNodeContents(card);
+          r.collapse(false);
+          return r;
+        }
+
+        function openEqModal(targetEl) {
+          editingEqEl = targetEl || null;
+          saveSelection();
+          $("eqInput").value = targetEl ? (targetEl.dataset.eqScript || "") : "x = {-b +- sqrt{b^2 - 4ac}} OVER {2a}";
+          updateEqPreview();
+          $("eqModal").classList.add("open");
+          $("eqInput").focus();
+        }
+
+        function updateEqPreview() {
+          const prev = $("eqPreview");
+          prev.textContent = "";
+          prev.appendChild(window.HWPViewer.Equation.render($("eqInput").value, document));
+        }
+
+        function applyEqModal() {
+          const script = $("eqInput").value.trim();
+          const node = window.HWPViewer.Equation.render(script, document);
+          if (editingEqEl && editingEqEl.parentNode) {
+            editingEqEl.replaceWith(node);
+          } else {
+            const range = getInsertionPoint();
+            if (range) {
+              range.deleteContents();
+              range.insertNode(node);
+              range.setStartAfter(node);
+              range.collapse(true);
+              const sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(range);
+            }
+          }
+          $("eqModal").classList.remove("open");
+          editingEqEl = null;
+          markDirty();
+          pushSnapshot(true);
+        }
+
+        function openTblModal() {
+          saveSelection();
+          $("tblModal").classList.add("open");
+          $("tblRows").focus();
+        }
+
+        function applyTblModal() {
+          const rows = Math.max(1, Math.min(50, parseInt($("tblRows").value, 10) || 3));
+          const cols = Math.max(1, Math.min(20, parseInt($("tblCols").value, 10) || 3));
+          const hasHeader = $("tblHeader").checked;
+          const tbl = document.createElement("table");
+          tbl.className = "hx-tbl";
+          tbl.dataset.split = "1";
+          if (hasHeader) tbl.dataset.rephdr = "1";
+          tbl.style.cssText = "width:100%;border-collapse:collapse;table-layout:fixed;margin:6px 0";
+          const cg = document.createElement("colgroup");
+          for (let c = 0; c < cols; c++) {
+            const col = document.createElement("col");
+            col.style.width = (100 / cols).toFixed(2) + "%";
+            cg.appendChild(col);
+          }
+          tbl.appendChild(cg);
+          const tb = document.createElement("tbody");
+          for (let r = 0; r < rows; r++) {
+            const tr = document.createElement("tr");
+            for (let c = 0; c < cols; c++) {
+              const td = document.createElement("td");
+              td.style.cssText = "border:1px solid #444;padding:6px 8px;vertical-align:middle;" +
+                (hasHeader && r === 0 ? "background:#eef3f9;font-weight:bold;" : "");
+              const p = document.createElement("div");
+              p.className = "hx-p";
+              p.textContent = hasHeader && r === 0 ? "제목 " + (c + 1) : "\u00A0";
+              td.appendChild(p);
+              tr.appendChild(td);
+            }
+            tb.appendChild(tr);
+          }
+          tbl.appendChild(tb);
+          const range = getInsertionPoint();
+          if (range) {
+            const container = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+            const block = container && pageEl.contains(container) ? container.closest("p,h1,h2,h3,h4,h5,h6,.hx-p") : null;
+            if (block && block.parentNode && !block.classList.contains("hx-pagecard") && !block.classList.contains("hx-col")) {
+              block.after(tbl);
+            } else {
+              range.deleteContents();
+              range.insertNode(tbl);
+            }
+            const after = document.createElement("p");
+            after.className = "hx-p";
+            after.appendChild(document.createElement("br"));
+            tbl.after(after);
+          }
+          $("tblModal").classList.remove("open");
+          markDirty();
+          pushSnapshot(true);
+        }
+
+        function insertPageBreak() {
+          const range = getInsertionPoint();
+          if (!range) return;
+          const hr = document.createElement("hr");
+          hr.className = "hx-edit-pagebreak";
+          hr.setAttribute("contenteditable", "false");
+          const container = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+          const block = container && pageEl.contains(container) ? container.closest("p,h1,h2,h3,h4,h5,h6,.hx-p") : null;
+          if (block && block.parentNode && !block.classList.contains("hx-pagecard") && !block.classList.contains("hx-col")) {
+            block.after(hr);
+          } else {
+            range.insertNode(hr);
+          }
+          const p = document.createElement("p");
+          p.className = "hx-p";
+          p.appendChild(document.createElement("br"));
+          hr.after(p);
+          markDirty();
+          pushSnapshot(true);
+        }
+
+        function applyColumnCount(count) {
+          if (!pageEl) return;
+          const n = Math.max(1, Math.min(3, parseInt(count, 10) || 1));
+          const colDef = window.HWPViewer.DocumentModel.columnDef({
+            count: n, sameWidth: true, spacing: 1134, separatorType: n > 1 ? "solid" : "none",
+            separatorWidthMm: 0.12, separatorColor: "#9aa5b5",
+          });
+          pageEl.querySelectorAll(".hx-section").forEach(sec => { sec._colDef = colDef; });
+          pageEl.querySelectorAll(".hx-pagecard").forEach(card => {
+            const existing = card.querySelector(":scope > .hx-cols");
+            const savedRun = Array.from(card.querySelectorAll(":scope > .hx-runhead, :scope > .hx-runfoot"));
+            if (n === 1) {
+              if (existing) {
+                const frag = document.createDocumentFragment();
+                existing.querySelectorAll(":scope > .hx-col").forEach(col => {
+                  while (col.firstChild) frag.appendChild(col.firstChild);
+                });
+                existing.replaceWith(frag);
+              }
+            } else {
+              let nodes = [];
+              if (existing) {
+                existing.querySelectorAll(":scope > .hx-col").forEach(col => {
+                  while (col.firstChild) nodes.push(col.firstChild);
+                });
+                existing.remove();
+              } else {
+                nodes = Array.from(card.children).filter(el => !el.matches(".hx-runhead,.hx-runfoot"));
+              }
+              const box = window.HWPViewer.Layout.createColumnBox(card, colDef, document);
+              box._colDef = colDef;
+              const firstCol = box.querySelector(".hx-col");
+              nodes.forEach(node => firstCol.appendChild(node));
+              window.HWPViewer.Layout.applyColDefStyles(box, colDef, 1, 96 / 7200);
+            }
+            savedRun.forEach(r => card.appendChild(r));
+          });
+          markDirty();
+          pushSnapshot(true);
+        }
+
+        function tableOp(op) {
+          if (!activeCell) return;
+          const tr = activeCell.closest("tr");
+          const tbl = activeCell.closest("table");
+          if (!tr || !tbl) return;
+          const cellIdx = Array.from(tr.cells).indexOf(activeCell);
+          const mkCell = (ref) => {
+            const td = document.createElement(ref.tagName);
+            td.style.cssText = ref.style.cssText || "border:1px solid #444;padding:6px 8px;";
+            td.style.backgroundColor = "";
+            const p = document.createElement("div");
+            p.className = "hx-p";
+            p.innerHTML = "";
+            p.textContent = "\u00A0";
+            td.appendChild(p);
+            return td;
+          };
+          if (op === "rowAbove" || op === "rowBelow") {
+            const newTr = document.createElement("tr");
+            Array.from(tr.cells).forEach(c => newTr.appendChild(mkCell(c)));
+            if (op === "rowAbove") tr.before(newTr); else tr.after(newTr);
+          } else if (op === "rowDel") {
+            if (tbl.rows.length > 1) tr.remove();
+            activeCell = null;
+            $("edTableTools").hidden = true;
+          } else if (op === "colLeft" || op === "colRight") {
+            Array.from(tbl.rows).forEach(r => {
+              const ref = r.cells[Math.min(cellIdx, r.cells.length - 1)];
+              if (!ref) return;
+              const nc = mkCell(ref);
+              if (op === "colLeft") ref.before(nc); else ref.after(nc);
+            });
+            const cg = tbl.querySelector("colgroup");
+            if (cg) {
+              const nCols = tbl.rows[0].cells.length;
+              cg.textContent = "";
+              for (let i = 0; i < nCols; i++) {
+                const col = document.createElement("col");
+                col.style.width = (100 / nCols).toFixed(2) + "%";
+                cg.appendChild(col);
+              }
+            }
+          } else if (op === "colDel") {
+            if (tr.cells.length > 1) {
+              Array.from(tbl.rows).forEach(r => { if (r.cells[cellIdx]) r.cells[cellIdx].remove(); });
+              const cg = tbl.querySelector("colgroup");
+              if (cg && cg.children[cellIdx]) cg.children[cellIdx].remove();
+              activeCell = null;
+              $("edTableTools").hidden = true;
+            }
+          }
+          markDirty();
+          pushSnapshot(true);
+        }
+
+        function applyBorderPreset(preset) {
+          if (!activeCell || !preset) return;
+          const tbl = activeCell.closest("table");
+          if (!tbl) return;
+          const col = $("edBorderColor").value || "#000000";
+          const w = $("edBorderWidth").value || "1px";
+          const line = w + " solid " + col;
+          const rows = Array.from(tbl.rows);
+          rows.forEach((tr, ri) => {
+            const cells = Array.from(tr.cells);
+            cells.forEach((td, ci) => {
+              if (preset === "all") td.style.border = line;
+              else if (preset === "none") td.style.border = "none";
+              else if (preset === "outer") {
+                td.style.borderTop = ri === 0 ? line : "none";
+                td.style.borderBottom = ri === rows.length - 1 ? line : "none";
+                td.style.borderLeft = ci === 0 ? line : "none";
+                td.style.borderRight = ci === cells.length - 1 ? line : "none";
+              }
+            });
+          });
+          $("edBorderPreset").value = "";
+          markDirty();
+          pushSnapshot(true);
+        }
+
+        function syncUserFonts(fonts) {
+          const sel = $("edFont");
+          if (!sel) return;
+          fonts.forEach(name => {
+            if (!Array.from(sel.options).some(o => o.value === name)) {
+              const opt = document.createElement("option");
+              opt.value = name;
+              opt.textContent = name;
+              sel.appendChild(opt);
+            }
+          });
+        }
+
+        function createBlankDocument(root) {
+          root.textContent = "";
+          const sec = document.createElement("div");
+          sec.className = "hx-section";
+          const pi = window.HWPViewer.DocumentModel.paper({
+            w: 59528, h: 84188, ml: 8504, mr: 8504, mt: 5668, mb: 4252,
+            headerHeight: 4252, footerHeight: 4252, gutter: 0, landscape: false, binding: 0,
+          });
+          sec._pageInfo = pi;
+          const card = document.createElement("div");
+          card.className = "hx-pagecard";
+          const h = document.createElement("h1");
+          h.className = "hx-p";
+          h.style.cssText = "font-size:18pt;margin-bottom:12px;";
+          h.textContent = "새 문서";
+          const p = document.createElement("p");
+          p.className = "hx-p";
+          p.style.cssText = "font-size:10pt;line-height:1.6;";
+          p.textContent = "여기에 내용을 입력하세요.";
+          card.appendChild(h);
+          card.appendChild(p);
+          sec.appendChild(card);
+          root.appendChild(sec);
+          return { fonts: ["함초롬바탕"], urls: [], pageInfo: pi, U2PX: 96 / 7200, U2MM: 25.4 / 7200 };
+        }
+
+        function init(root, opts) {
+          pageEl = root;
+          onChangeCb = opts?.onChange || null;
+
+          // Keep selection inside page when clicking toolbar buttons
+          $("editorToolbar").addEventListener("mousedown", e => {
+            if (e.target.matches("button, button *")) e.preventDefault();
+          });
+          $("edUndo").onclick = undo;
+          $("edRedo").onclick = redo;
+          $("edBold").onclick = () => exec("bold");
+          $("edItalic").onclick = () => exec("italic");
+          $("edUnderline").onclick = () => exec("underline");
+          $("edStrike").onclick = () => exec("strikeThrough");
+          $("edAlignL").onclick = () => exec("justifyLeft");
+          $("edAlignC").onclick = () => exec("justifyCenter");
+          $("edAlignR").onclick = () => exec("justifyRight");
+          $("edAlignJ").onclick = () => exec("justifyFull");
+          $("edUL").onclick = () => exec("insertUnorderedList");
+          $("edOL").onclick = () => exec("insertOrderedList");
+          $("edBlock").onchange = function () { exec("formatBlock", this.value); };
+          $("edFont").onchange = function () { if (this.value) exec("fontName", this.value); };
+          $("edSize").onchange = function () { applyFontSizePt(this.value); this.value = ""; };
+          $("edColor").oninput = function () { exec("foreColor", this.value); };
+          $("edBg").oninput = function () { exec("hiliteColor", this.value); };
+          $("edInsTable").onclick = openTblModal;
+          $("edInsEq").onclick = () => openEqModal(null);
+          $("edInsBreak").onclick = insertPageBreak;
+          $("edCols").onchange = function () { applyColumnCount(this.value); };
+          $("edRowAbove").onclick = () => tableOp("rowAbove");
+          $("edRowBelow").onclick = () => tableOp("rowBelow");
+          $("edRowDel").onclick = () => tableOp("rowDel");
+          $("edColLeft").onclick = () => tableOp("colLeft");
+          $("edColRight").onclick = () => tableOp("colRight");
+          $("edColDel").onclick = () => tableOp("colDel");
+          $("edCellBg").oninput = function () {
+            if (activeCell) { activeCell.style.backgroundColor = this.value; markDirty(); }
+          };
+          $("edCellBgClear").onclick = () => {
+            if (activeCell) { activeCell.style.backgroundColor = ""; markDirty(); }
+          };
+          $("edBorderPreset").onchange = function () { applyBorderPreset(this.value); };
+
+          // Equation & Table modals
+          $("eqInput").oninput = updateEqPreview;
+          $("eqCancel").onclick = () => { $("eqModal").classList.remove("open"); editingEqEl = null; };
+          $("eqApply").onclick = applyEqModal;
+          $("tblCancel").onclick = () => $("tblModal").classList.remove("open");
+          $("tblApply").onclick = applyTblModal;
+
+          // Editing events inside document
+          root.addEventListener("input", () => { if (editing) markDirty(); });
+          root.addEventListener("dblclick", e => {
+            if (!editing) return;
+            const eq = e.target.closest(".hx-eq");
+            if (eq) { e.preventDefault(); openEqModal(eq); }
+          });
+          root.addEventListener("keydown", e => {
+            if (!editing) return;
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+              e.preventDefault();
+              if (e.shiftKey) redo(); else undo();
+            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+              e.preventDefault();
+              redo();
+            }
+          });
+          document.addEventListener("selectionchange", () => { if (editing) syncToolbar(); });
+        }
+
+        return Object.freeze({
+          init, enter, exit, toggle, resetState, isEditing, isDirty,
+          createBlankDocument, syncUserFonts, setPageRoot, openEqModal, undo, redo,
+          applyColumnCount,
+        });
       })();
     </script>
     <script id="viewer-controller">
@@ -4722,6 +7279,7 @@ cfb/cfb.js:
           return face.load().then(function () {
             document.fonts.add(face);
             if (userFonts.indexOf(name) === -1) userFonts.push(name);
+            if (window.HWPViewer.Editor) window.HWPViewer.Editor.syncUserFonts(userFonts);
             if (persist) window.HWPViewer.FontStore.put(name, buf);
             updateFontBadge();
             scheduleFit();
@@ -4771,6 +7329,7 @@ cfb/cfb.js:
           busy = false;
           setLoading(false);
           if (window.HWPViewer.Reader) window.HWPViewer.Reader.clear();
+          if (window.HWPViewer.Editor) window.HWPViewer.Editor.resetState();
           destroyLegacyViewer();
           blobUrls.forEach(function (u) {
             try {
@@ -4783,12 +7342,13 @@ cfb/cfb.js:
           [hxScroll, binWrap, errbox].forEach(function (el) {
             el.style.display = "none";
           });
-          [btnPdf, btnReset, binHint, btnCompat].forEach(function (el) {
-            el.style.display = "none";
+          [btnPdf, btnReset, binHint, btnCompat, $("btnEdit"), $("btnSaveHwpx"), $("btnSaveHtml")].forEach(function (el) {
+            if (el) el.style.display = "none";
           });
           currentBinary = null;
           currentPrepared = null;
           currentRender = null;
+          currentPageInfo = null;
           zoombox.style.display = "none";
           badge.style.display = "none";
           drop.style.display = "flex";
@@ -4886,9 +7446,13 @@ cfb/cfb.js:
             "@media print { .hx-page,.hx-section {width:auto!important;min-height:0!important;padding:0!important;margin:0!important;} .hx-pagecard {min-height:0!important;margin:0!important;box-shadow:none!important;break-after:page;overflow:visible!important;} .hx-pagecard.hx-tall {height:auto!important;} .hx-section:last-child .hx-pagecard:last-child {break-after:auto;} " +
             printRules.join(" ") +
             " }";
+          currentPageInfo = info.pageInfo || null;
           zoombox.style.display = "flex";
           btnPdf.style.display = "inline-block";
           btnReset.style.display = "inline-block";
+          [$("btnEdit"), $("btnSaveHwpx"), $("btnSaveHtml")].forEach(function (el) {
+            if (el) el.style.display = "inline-block";
+          });
           var missing = [];
           try {
             if (document.fonts && document.fonts.check) {
@@ -4957,7 +7521,8 @@ cfb/cfb.js:
 
         var currentBinary = null,
           currentPrepared = null,
-          currentRender = null;
+          currentRender = null,
+          currentPageInfo = null;
         function showBinary(binaryStr, badgeText = "HWP 5.0 · 전용 렌더러") {
           var info = window.HWPViewer.Hwp.render(binaryStr, hxPage, document, currentPrepared);
           showPaged(info, badgeText);
@@ -4993,6 +7558,10 @@ cfb/cfb.js:
 
         function openLegacy(binaryStr, revertOnFail) {
           try {
+            if (window.HWPViewer.Editor) window.HWPViewer.Editor.exit();
+            [$("btnEdit"), $("btnSaveHwpx"), $("btnSaveHtml")].forEach(function (el) {
+              if (el) el.style.display = "none";
+            });
             hxScroll.style.display = "none";
             zoombox.style.display = "none";
             btnPdf.style.display = "none";
@@ -5074,6 +7643,7 @@ cfb/cfb.js:
         // wrapped cell lines, so fitting that DOM cannot undo old font geometry.
         function refreshAfterFonts() {
           if (!currentRender || hxScroll.style.display !== "block") return;
+          if (window.HWPViewer.Editor && window.HWPViewer.Editor.isDirty()) return;
           const fresh = document.createElement("div");
           let info;
           const previousUrls = blobUrls;
@@ -5218,6 +7788,7 @@ cfb/cfb.js:
             .trim();
         };
         document.addEventListener("copy", function (e) {
+          if (window.HWPViewer.Editor && window.HWPViewer.Editor.isEditing()) return;
           try {
             var sel = window.getSelection();
             if (!sel || sel.isCollapsed || !sel.rangeCount) return;
@@ -5323,6 +7894,51 @@ cfb/cfb.js:
         });
         btnReset.addEventListener("click", reset);
         $("cancelLoad").addEventListener("click", reset);
+        if (window.HWPViewer.Editor) {
+          window.HWPViewer.Editor.init(hxPage);
+          window.HWPViewer.Editor.syncUserFonts(userFonts);
+        }
+        $("btnNewDoc").addEventListener("click", function () {
+          reset();
+          var info = window.HWPViewer.Editor.createBlankDocument(hxPage);
+          document.title = "새 문서";
+          fname.textContent = "새 문서";
+          showPaged(info, "새 문서 · 편집");
+          window.HWPViewer.Editor.enter();
+        });
+        $("btnEdit").addEventListener("click", function () {
+          if (window.HWPViewer.Editor) window.HWPViewer.Editor.toggle();
+        });
+        function triggerDownload(blob, filename) {
+          var u = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = u;
+          a.download = filename;
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+        }
+        $("btnSaveHwpx").addEventListener("click", function () {
+          try {
+            var sec = hxPage.querySelector(".hx-section");
+            var colDef = sec && sec._colDef ? sec._colDef : null;
+            var bytes = window.HWPViewer.HwpxWriter.buildHwpx(hxPage, currentPageInfo, colDef);
+            var base = (document.title || "document").replace(/\.(hwp|hwpx|html)$/i, "") || "document";
+            triggerDownload(new Blob([bytes], { type: "application/hwp+zip" }), base + ".hwpx");
+            $("appStatus").textContent = "HWPX 파일 저장을 요청했습니다 (" + (bytes.byteLength / 1024).toFixed(1) + " KB).";
+          } catch (error) {
+            $("appStatus").textContent = "HWPX 저장 실패: " + error.message;
+          }
+        });
+        $("btnSaveHtml").addEventListener("click", function () {
+          try {
+            var base = (document.title || "document").replace(/\.(hwp|hwpx|html)$/i, "") || "document";
+            var htmlOut = window.HWPViewer.HwpxWriter.exportHtml(hxPage, base);
+            triggerDownload(new Blob([htmlOut], { type: "text/html;charset=utf-8" }), base + ".html");
+            $("appStatus").textContent = "HTML 파일 저장을 요청했습니다.";
+          } catch (error) {
+            $("appStatus").textContent = "HTML 저장 실패: " + error.message;
+          }
+        });
         btnPdf.addEventListener("click", function () {
           // 글꼴 로딩·줄 맞춤이 끝난 뒤 인쇄 (직후 클릭 시 쪽 나눔이 어긋나는 것 방지)
           var go = function () {

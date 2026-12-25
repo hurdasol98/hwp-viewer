@@ -14,7 +14,7 @@ const samples = args.flatMap((arg, i) => arg === '--sample' ? [path.resolve(args
 const baselineIndex = args.indexOf('--baseline');
 const baseline = baselineIndex < 0 ? null : path.resolve(args[baselineIndex+1]);
 const modules = [...html.matchAll(/<script\b[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/script>/g)];
-assert.equal(modules.length, 9);
+assert.equal(modules.length, 12);
 for (const [,name,code] of modules) new vm.Script(code, {filename:name});
 new vm.Script(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'));
 assert.equal(JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8')).start_url, './index.html');
